@@ -54,15 +54,34 @@
   .wordmark span{color:var(--accent)}
   .fc{
     background:var(--paper); border:1px solid var(--line); border-radius:18px;
-    box-shadow:0 18px 40px rgba(31,27,26,.12);
+    box-shadow:0 2px 4px rgba(31,27,26,.06), 0 14px 30px rgba(31,27,26,.10), 0 30px 60px rgba(31,27,26,.08);
   }
   .hero-cards{display:flex; justify-content:center; align-items:center; gap:20px; margin-top:32px; flex-wrap:wrap}
-  .fc-phone{transform:rotate(-4deg); padding:6px; border-radius:24px}
-  .fc-chip{transform:rotate(3deg); padding:12px 18px; font-weight:800; font-size:20px; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
-  .fc-tiles{transform:rotate(-3deg); padding:10px}
+  .fc-phone{
+    transform:rotate(-4deg); padding:6px; border-radius:24px;
+    box-shadow:0 4px 8px rgba(31,27,26,.08), 0 20px 40px rgba(31,27,26,.14), 0 44px 80px rgba(31,27,26,.10);
+    animation:bob-a 6s ease-in-out infinite;
+  }
+  .fc-chip{
+    transform:rotate(3deg); padding:12px 18px; font-weight:800; font-size:20px; letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+    animation:bob-b 5s ease-in-out infinite; animation-delay:-1.8s;
+  }
+  .fc-tiles{transform:rotate(-3deg); padding:10px; animation:bob-c 7s ease-in-out infinite; animation-delay:-3.4s}
+  @keyframes bob-a{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4.8deg) translateY(-9px)}}
+  @keyframes bob-b{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-7px)}}
+  @keyframes bob-c{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2.2deg) translateY(-11px)}}
   .mini-tiles{display:grid; grid-template-columns:repeat(3, 22px); gap:5px}
   .mini-tile{width:22px; height:22px; border-radius:7px; background:#EFEBE2; border:1px solid var(--line); position:relative}
-  .mini-tile::after{content:""; position:absolute; right:4px; top:4px; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+  .mini-tile::after{
+    content:""; position:absolute; right:4px; top:4px; width:5px; height:5px; border-radius:50%;
+    background:var(--accent); animation:dot-pulse 2.6s ease-in-out infinite;
+  }
+  .mini-tile:nth-child(2)::after{animation-delay:.35s}
+  .mini-tile:nth-child(3)::after{animation-delay:.7s}
+  .mini-tile:nth-child(4)::after{animation-delay:1.05s}
+  .mini-tile:nth-child(5)::after{animation-delay:1.4s}
+  .mini-tile:nth-child(6)::after{animation-delay:1.75s}
+  @keyframes dot-pulse{0%,100%{opacity:.45; transform:scale(.85)}50%{opacity:1; transform:scale(1.2)}}
   .hero-note{color:var(--muted); font-size:14px; margin-top:20px; letter-spacing:.01em}
   .hero-note b{color:var(--ink)}
 
@@ -197,6 +216,7 @@
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){
     .reveal{transition:none}
+    .fc,.mini-tile::after{animation:none}
     html{scroll-behavior:auto}
   }
 </style>
