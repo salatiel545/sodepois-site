@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Só Depois trava os apps do celular até você terminar a tarefa. Desbloqueio cronometrado, sem botão de 'concluí'. Grátis, sem anúncios e sem conta.">
+<title>Só Depois — seu celular só abre depois da tarefa</title>
+<style>
+  :root{
+    --cream:#F5F0E6; --paper:#FFFDF8; --ink:#111111; --muted:#6E665A;
+    --line:#E2DACA; --orange:#FF5A1F; --lilac:#CDBBF7; --butter:#F8D57E;
+    --navy:#101828; --screen:#0B1120;
+    --font-sans:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif:Georgia, "Times New Roman", serif;
+    --radius:28px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream); color:var(--ink);
+    font:16px/1.6 var(--font-sans);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; overflow-x:clip;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
+  .display em{font-family:var(--font-serif); font-style:italic; font-weight:400; letter-spacing:-.02em}
+
+  header{
+    position:sticky; top:0; z-index:40; background:rgba(245,240,230,.85);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; font-size:18px}
+  .brand svg{width:34px;height:34px}
+  .nav-links{display:flex; gap:24px; margin-left:auto; font-size:14px; color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .pill{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--ink); color:var(--cream); font-weight:700; font-size:14px;
+    padding:11px 20px; border-radius:999px; border:1px solid var(--ink);
+    transition:transform .15s ease, background .2s ease;
+  }
+  .pill:hover{transform:translateY(-1px)}
+  .pill.ghost{background:transparent; color:var(--ink)}
+  .pill.light{background:var(--cream); color:var(--ink); border-color:var(--cream)}
+  .pill svg{width:16px;height:16px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .hero{padding:72px 0 8px}
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px}
+  .tag{
+    font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    border:1px solid var(--line); background:var(--paper); color:var(--muted);
+    padding:7px 14px; border-radius:999px;
+  }
+  .tag.solid{background:var(--ink); color:var(--cream); border-color:var(--ink)}
+  h1{
+    font-size:clamp(44px, 8.4vw, 104px); line-height:.98; letter-spacing:-.045em; font-weight:800;
+    max-width:900px;
+  }
+  h1 em{color:var(--orange)}
+  .hero-lead{color:var(--muted); font-size:18px; max-width:52ch; margin:26px 0 30px}
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px}
+
+  .hero-media{
+    position:relative; background:var(--navy); border-radius:var(--radius);
+    padding:42px 24px 42px; overflow:hidden; display:flex; justify-content:center;
+  }
+  .hero-media::before{
+    content:""; position:absolute; width:560px; height:560px; border-radius:50%;
+    left:50%; top:58%; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,176,87,.25), transparent 65%);
+  }
+  .media-top{
+    position:absolute; top:20px; left:22px; right:22px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:rgba(245,240,230,.55); font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  }
+  .media-note{
+    position:absolute; background:var(--cream); color:var(--ink);
+    font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .note-a{left:4%; top:34%; transform:rotate(-6deg)}
+  .note-b{right:4%; bottom:26%; transform:rotate(4deg)}
+  @media(max-width:900px){.media-note{display:none}}
+
+  .phone{
+    position:relative; width:232px; height:464px; border-radius:40px;
+    background:#05070D; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 0 5px #0B101C;
+    padding:10px; z-index:1;
+  }
+  .phone::after{
+    content:""; position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:70px; height:17px; border-radius:999px; background:#05070D; z-index:3;
+  }
+  .screen{
+    height:100%; border-radius:32px; overflow:hidden; position:relative;
+    background:linear-gradient(180deg,#101828 0%,var(--screen) 100%);
+    display:flex; flex-direction:column; align-items:center; padding:46px 16px 14px;
+  }
+  .snap{color:#E9EDF6; margin-bottom:4px}
+  .snap svg{width:30px; height:30px; display:block}
+  .task-label{font-size:9px; letter-spacing:.14em; color:#FFB057; font-weight:700; text-transform:uppercase; margin-top:2px}
+  .ring-wrap{width:112px; height:112px; display:grid; place-items:center; margin:6px 0 4px}
+  .ring-wrap svg{grid-area:1/1; width:100%; height:100%; transform:rotate(-90deg)}
+  .ring-bg{fill:none; stroke:rgba(255,255,255,.08); stroke-width:4}
+  .ring-fg{fill:none; stroke:#FFB057; stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset .6s linear}
+  .countdown{grid-area:1/1; color:#F4F6FB; font-size:26px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .task-chip{font-size:10.5px; color:#8E9BB4; border:1px solid rgba(255,255,255,.08); border-radius:999px; padding:3px 11px; margin-bottom:10px; white-space:nowrap}
+  .progress{width:100%; height:4px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:12px}
+  .progress i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#FF8A3D,#FFB057); transition:width 1s linear}
+  .app-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; width:100%}
+  .app{
+    aspect-ratio:1; border-radius:14px; position:relative;
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.06);
+    display:flex; align-items:center; justify-content:center; color:#F4F6FB;
+  }
+  .app .glyph{width:17px; height:17px; opacity:.25; transition:opacity .5s ease}
+  .app .lock{position:absolute; width:12px; height:12px; color:#8E9BB4; transition:opacity .5s ease}
+  .app.unlocked .glyph{opacity:1}
+  .app.unlocked .lock{opacity:0}
+
+  .marquee{
+    margin-top:64px; background:var(--ink); color:var(--cream); overflow:hidden;
+    padding:18px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+  }
+  .marquee-track{display:flex; align-items:center; gap:36px; white-space:nowrap; width:max-content; animation:marquee 26s linear infinite}
+  .marquee-track b{font-size:clamp(26px, 4.6vw, 48px); letter-spacing:-.03em; font-weight:800}
+  .marquee-track b.alt{font-family:var(--font-serif); font-style:italic; font-weight:400}
+  .marquee-track i{width:12px; height:12px; border-radius:50%; background:var(--orange); flex:none}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  section{padding:104px 0 0}
+  .section-head{max-width:820px; margin-bottom:48px}
+  .kicker{font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:14px}
+  h2{font-size:clamp(32px, 5.2vw, 60px); line-height:1.02; letter-spacing:-.04em; font-weight:800}
+  .sub{color:var(--muted); font-size:17px; max-width:56ch; margin-top:18px}
+
+  .split{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:start}
+  .split p{color:var(--muted); font-size:16.5px; margin-bottom:16px}
+  .split p b{color:var(--ink)}
+  .stat-stack{display:grid; gap:14px}
+  .stat{
+    background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:22px 24px;
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .stat .time{
+    font-size:13px; font-weight:800; letter-spacing:.06em; background:var(--ink); color:var(--cream);
+    padding:5px 10px; border-radius:999px; flex:none; margin-top:3px;
+  }
+  .stat b{display:block; font-size:17px; letter-spacing:-.01em; margin-bottom:4px}
+  .stat span{color:var(--muted); font-size:14px}
+  @media(max-width:860px){.split{grid-template-columns:1fr; gap:32px}}
+
+  .cards{display:grid; gap:20px}
+  .pcard{
+    border-radius:var(--radius); padding:44px; display:grid; grid-template-columns:1fr 1fr;
+    gap:40px; align-items:center; border:1px solid rgba(17,17,17,.08);
+  }
+  .pcard .label{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.6; margin-bottom:14px}
+  .pcard h3{font-size:clamp(26px, 3.2vw, 40px); line-height:1.04; letter-spacing:-.03em; margin-bottom:14px; font-weight:800}
+  .pcard p{font-size:15.5px; max-width:44ch}
+  .pcard.lilac{background:var(--lilac)}
+  .pcard.butter{background:var(--butter)}
+  .pcard.dark{background:var(--ink); color:var(--cream)}
+  .pcard.dark p{color:rgba(245,240,230,.65)}
+  .pcard .visual{display:flex; justify-content:center; align-items:center; min-height:220px; position:relative}
+
+  .mini-grid{display:grid; grid-template-columns:repeat(3, 64px); gap:12px}
+  .mini{
+    width:64px; height:64px; border-radius:18px; background:rgba(17,17,17,.08);
+    border:1px solid rgba(17,17,17,.12); display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .mini svg{width:22px; height:22px; color:rgba(17,17,17,.55)}
+  .mini::after{
+    content:""; position:absolute; right:9px; top:9px; width:8px; height:8px; border-radius:50%;
+    background:var(--orange);
+  }
+  .mini.open::after{background:#1E9E62}
+
+  .big-ring{position:relative; width:210px; height:210px; display:grid; place-items:center}
+  .big-ring svg{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
+  .big-ring .bg{fill:none; stroke:rgba(17,17,17,.12); stroke-width:6}
+  .big-ring .fg{fill:none; stroke:var(--ink); stroke-width:6; stroke-linecap:round}
+  .big-ring .t{font-size:38px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+  .big-ring .s{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.55; margin-top:-46px}
+
+  .dark-list{display:grid; gap:14px}
+  .dark-list li{list-style:none; display:flex; gap:12px; align-items:flex-start; font-size:15px; color:rgba(245,240,230,.8)}
+  .dark-list svg{width:20px; height:20px; color:var(--orange); flex:none; margin-top:2px}
+  @media(max-width:860px){.pcard{grid-template-columns:1fr; padding:30px}}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:step}
+  .step{background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:28px}
+  .step .num{
+    font-size:15px; font-weight:800; letter-spacing:.1em; color:var(--orange); margin-bottom:28px;
+  }
+  .step h3{font-size:20px; letter-spacing:-.02em; margin-bottom:8px}
+  .step p{color:var(--muted); font-size:14.5px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  .donate{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:48px; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;
+  }
+  .donate h2{font-size:clamp(28px, 3.6vw, 44px)}
+  .donate p{color:var(--muted); margin-top:14px; max-width:46ch}
+  .tiers{display:flex; gap:8px; flex-wrap:wrap; margin:20px 0}
+  .tier{font-size:13px; border:1px solid var(--line); background:var(--cream); padding:7px 12px; border-radius:999px}
+  .tier b{color:var(--orange)}
+  .donate-right{display:flex; flex-direction:column; align-items:center; gap:16px}
+  img.qr{display:block; width:176px; height:176px; border-radius:18px; background:#fff; padding:10px; border:1px solid var(--line)}
+  .pix-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center}
+  .pix-row code{background:var(--cream); border:1px solid var(--line); padding:10px 14px; border-radius:12px; font-size:13px; user-select:all}
+  .copy{
+    background:var(--ink); color:var(--cream); border:0; font:inherit; font-size:13px; font-weight:700;
+    padding:11px 16px; border-radius:12px; cursor:pointer;
+  }
+  .copy:hover{background:#2A2A2A}
+  .kofi{font-size:14px; font-weight:600; color:var(--orange)}
+  @media(max-width:860px){.donate{grid-template-columns:1fr; padding:28px}}
+
+  .faq{max-width:860px; border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer; list-style:none; padding:22px 4px; font-weight:700; font-size:17px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:24px; font-weight:400; color:var(--orange); transition:transform .2s; flex:none}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted); font-size:15px; padding:0 4px 22px; max-width:70ch}
+
+  .download{
+    background:var(--ink); color:var(--cream); border-radius:var(--radius);
+    padding:56px; display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;
+  }
+  .download h2{font-size:clamp(28px, 4vw, 48px); color:var(--cream)}
+  .download p{color:rgba(245,240,230,.6); margin-top:12px; max-width:46ch; font-size:15px}
+  .download .pill.light{cursor:default}
+
+  footer{padding:80px 0 48px}
+  .foot-word{display:flex; align-items:center; gap:16px; font-size:clamp(40px, 8vw, 88px); font-weight:800; letter-spacing:-.045em; margin-bottom:28px}
+  .foot-word svg{width:clamp(36px, 6vw, 64px); height:auto}
+  .foot-meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:24px}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none}
+    .marquee-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#111111"/><path d="M186 246v-38c0-39 31-70 70-70s70 31 70 70v38" fill="none" stroke="#F5F0E6" stroke-width="30" stroke-linecap="round"/><rect x="150" y="238" width="212" height="168" rx="36" fill="#F5F0E6"/><path d="M236 276h40l-20 27z" fill="#111111"/><path d="M236 368h40l-20-27z" fill="#111111"/><rect x="250" y="300" width="12" height="44" rx="6" fill="#111111"/></svg>
+      Só Depois
+    </a>
+    <nav class="nav-links">
+      <a href="#porque">Por quê</a>
+      <a href="#trava">O que ele faz</a>
+      <a href="#como">Como funciona</a>
+      <a href="#apoiar">Apoiar</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="pill" href="#baixar">Baixar APK</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="padding-top:72px">
+    <div class="hero-tags">
+      <span class="tag solid">Foco para Android</span>
+      <span class="tag">grátis</span>
+      <span class="tag">sem anúncios</span>
+      <span class="tag">sem conta</span>
+    </div>
+    <h1 class="display">Seu celular só abre <em>depois</em>.</h1>
+    <p class="hero-lead">Trave os apps distrativos até terminar o que importa. O desbloqueio é cronometrado: sem botão de “concluí”, sem atalho, sem mentira.</p>
+    <div class="hero-ctas">
+      <a class="pill" href="#baixar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Baixar o APK
+      </a>
+      <a class="pill ghost" href="#apoiar">Apoiar o projeto</a>
+    </div>
+
+    <div class="hero-media">
+      <div class="media-top"><span>Só Depois · prévia</span><span>Mais foco, menos rolagem</span></div>
+      <div class="media-note note-a">sem botão de “concluí”</div>
+      <div class="media-note note-b">1 saída de emergência por dia</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="snap">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <g id="demo-shackle"><path d="M20 30v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g>
+              <rect x="14" y="30" width="36" height="26" rx="8" fill="currentColor"/>
+              <circle cx="32" cy="41" r="3.5" fill="#0B1120"/>
+              <rect x="30.5" y="42" width="3" height="8" rx="1.5" fill="#0B1120"/>
+            </svg>
+          </div>
+          <div class="task-label" id="demo-label">Tarefa em andamento</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="demo-ring" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="countdown" id="demo-count">20:00</div>
+          </div>
+          <div class="task-chip">Tomar banho · 20 min</div>
+          <div class="progress"><i id="demo-bar"></i></div>
+          <div class="app-grid" id="demo-apps">
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8v8l6-4z"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="m8 21 4-4 4 4"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+            <div class="app"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <b>Mais foco</b><i></i><b class="alt">menos rolagem</b><i></i><b>Mais feito</b><i></i><b class="alt">mais vida</b><i></i>
+      <b>Mais foco</b><i></i><b class="alt">menos rolagem</b><i></i><b>Mais feito</b><i></i><b class="alt">mais vida</b><i></i>
+    </div>
+  </div>
+
+  <section id="porque">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="kicker">O problema não é você</div>
+        <h2>Você não se atrasa porque esqueceu. Se atrasa porque o celular ganhou.</h2>
+        <p style="margin-top:24px">Acordou às 6h, precisava sair às 7h. Deu tempo de tudo. Menos de resistir à vontade de ouvir uma música primeiro.</p>
+        <p>A intenção era boa. Mas intenção perde para impulso — <b>sempre</b>. E aí vem o atraso, a culpa e a promessa de “amanhã eu faço diferente”, que amanhã não cumpre.</p>
+        <p>A saída não é ter mais disciplina. É <b>retirar a escolha do caminho</b>: se o app não abre, não tem impulso que vença.</p>
+      </div>
+      <div class="stat-stack">
+        <div class="stat reveal">
+          <span class="time">6h00</span>
+          <div><b>“Só uma música antes do banho.”</b><span>A intenção era boa. O problema é que a intenção perde para o impulso.</span></div>
+        </div>
+        <div class="stat reveal">
+          <span class="time">7h30</span>
+          <div><b>Chegou 30 minutos depois.</b><span>Atraso, culpa e a promessa de “amanhã eu faço diferente”.</span></div>
+        </div>
+        <div class="stat reveal">
+          <span class="time">Agora</span>
+          <div><b>O celular trava. Você foca.</b><span>O desbloqueio vira consequência do trabalho, não da sua disciplina.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trava">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">O que ele faz</div>
+        <h2>Simples de propósito. Difícil de burlar.</h2>
+      </div>
+      <div class="cards">
+        <div class="pcard lilac reveal">
+          <div>
+            <div class="label">Trava</div>
+            <h3>O app não abre. Você trabalha.</h3>
+            <p>Escolha a tarefa, o tempo mínimo e os apps que travam: música, rede social, jogo. Nada de bloquear o celular inteiro: só o que você escolher. Chamadas e os apps marcados como essenciais continuam funcionando.</p>
+          </div>
+          <div class="visual">
+            <div class="mini-grid">
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8v8l6-4z"/></svg></div>
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div>
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+              <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="m8 21 4-4 4 4"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard butter reveal">
+          <div>
+            <div class="label">Cronômetro</div>
+            <h3>O desbloqueio não é sua escolha.</h3>
+            <p>Você define quanto tempo a tarefa leva. O cronômetro roda na tela de bloqueio e só libera quando zera. Fechou o app? O tempo continua correndo.</p>
+          </div>
+          <div class="visual">
+            <div class="big-ring">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg" cx="60" cy="60" r="54"/>
+                <circle class="fg" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="84.8"/>
+              </svg>
+              <div class="t">15:32</div>
+              <div class="s">restante</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard dark reveal">
+          <div>
+            <div class="label">Anti-mentira</div>
+            <h3>Não existe botão de “já fiz”.</h3>
+            <p>A prova de que você terminou é o tempo que passou sem acesso. Nada de apertar um check e seguir a vida.</p>
+            <ul class="dark-list" style="margin-top:22px">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Uma saída de emergência por dia, com 30 segundos de espera.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Chamadas, alarme e os apps que você marcar como essenciais nunca são bloqueados.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Sem conta, sem nuvem: tudo fica no seu telefone.</li>
+            </ul>
+          </div>
+          <div class="visual">
+            <div class="big-ring">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg" cx="60" cy="60" r="54" stroke="rgba(245,240,230,.15)"/>
+                <circle class="fg" cx="60" cy="60" r="54" stroke="#FF5A1F" stroke-dasharray="339.3" stroke-dashoffset="0"/>
+              </svg>
+              <div class="t" style="color:#F5F0E6">0:00</div>
+              <div class="s" style="color:#F5F0E6">liberado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Como funciona</div>
+        <h2>Três passos. Nenhum atalho.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">01</div>
+          <h3>Escolha a tarefa e o tempo</h3>
+          <p>“Tomar banho, 20 minutos.” Você define o mínimo; o app cobra o mínimo.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">02</div>
+          <h3>Os apps travam</h3>
+          <p>Música, rede social, jogo: o que você escolher fica bloqueado até o fim.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">03</div>
+          <h3>Só destrava no fim</h3>
+          <p>Zerou o tempo, liberou. Antes disso não existe botão de “já fiz”.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apoiar">
+    <div class="wrap">
+      <div class="donate reveal">
+        <div>
+          <div class="kicker">É grátis, de verdade</div>
+          <h2>Se te ajudou, me ajuda também?</h2>
+          <p>Sem assinatura, sem anúncio, sem versão “premium” segurando o que você precisa. O app é mantido por quem se identifica — hospedagem, café e as horas de madrugada de desenvolvimento.</p>
+          <div class="tiers">
+            <span class="tier"><b>R$ 5</b> · um café</span>
+            <span class="tier"><b>R$ 15</b> · hospedagem do mês</span>
+            <span class="tier"><b>R$ 50</b> · um dia de dev</span>
+          </div>
+          <p style="margin-top:0">Quem apoia ganha o selo <b style="color:var(--orange)">Apoiador</b> no app.</p>
+        </div>
+        <div class="donate-right">
+          <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQMAAABAK/OWAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC20lEQVR4nO2bPbKrMAyFzaSgZAlZSpYWlpalsATKFAx6PudIgftT27w7ckNsPtNoJB9JTik5/s54mMarTG8u3G0bTO8GLJfRiS3p9vTCF8/X3d717SwOb33zOm78MSXdg57M9kqX+jTMx7Dlrc7rxypd3yxJ96RpS0Ckn6/pnfR16Irt8jBQT1tpz6Q70xEH10pXynBK2fxYy20vsu05DiZ9YToUB+lKLYdf1jmWf9MnSTehvw7sgl/WJ444+wEk3ZSmLXd6mNGWVQcOojfsXnC20RGT7kLDpSIeIpey/WRb0eWIg0k3pPF281PKlEvJ02qGi11cpjBJ+vr0ivJEpSZqe5xpjJ5BMz+GuCxJt6eZD+Ms+5xhNz1HzuvHEDUtFEfSLemHUq1ZRsOOyLxG3z3KEZPuQS8KfC/mxTAaPCsUR9jU3NOSbksj/t0U8KAHodbLoKqFhAiK6DD1mvTlaUgKaPtlOmn7ikXVwou6HmOTbkqjPrgNqFaE57GG5FULrw+y9J50B9pWbw9O6ku5p7ke9KA6u1pPui1ddGgx0Emtc/P8WKXW1eoNxZF0W5rH0MeW2rwrl0Jd9hFVi6R70B8pcah1VvxMtqyO6HHQqaSvS0vw8dCy6EtxPfSg3DZibNJNadeDpZAOtS5dqOotC4JmZ7WedCtauRSm41mtYwz2sWXU1pNuSh8qffKOB6sUcyTAnJ+0fdKNaR5DcCkZbfTUlr3dl/cyStL/Ax1U3PGLagWiptLmknRH+rAl190fdQPTOE76JOmG9Gfo5pFJreuO30BPK2oiJt2BdmOha0jVbrwXZtB/N3UNcQNz9qMv6ca0HkhlR1UrimpL/IYKgiVsmvTF6biJzmXPuKQ49vI9aibdky7Fu4e4vVw8L+ZIujPtNXbennC17hW/32yZdBPa4+CdcY+uxcrf8S8OfeT7vweTbkHLkY6U9u560E493VOPMenr0jn+yvgHrxFtxE8zvc0AAAAASUVORK5CYII=" alt="QR code Pix de Gabriel dos Santos" width="176" height="176">
+          <div class="pix-row">
+            <code id="pix-key">+55 98 98518-9060</code>
+            <button class="copy" id="copy-pix">copiar</button>
+          </div>
+          <a class="kofi" href="#" onclick="return false">ou apoie pelo Ko-fi →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Perguntas</div>
+        <h2>O que você deve estar pensando.</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>É grátis mesmo? Qual é a pegadinha?</summary>
+          <p>Nenhuma. O app é gratuito, sem anúncios e sem conta. A doação é opcional e não destrava nada que já não esteja disponível.</p>
+        </details>
+        <details>
+          <summary>Como o app sabe que eu terminei a tarefa?</summary>
+          <p>Ele não sabe — e é isso. O tempo mínimo é a prova: você só destrava depois de passar o tempo trabalhando. Nada de apertar “concluí”.</p>
+        </details>
+        <details>
+          <summary>E se eu precisar do celular com urgência?</summary>
+          <p>Existe uma saída de emergência: uma por dia, com 30 segundos de espera. Chamadas, alarme e contatos essenciais nunca são bloqueados.</p>
+        </details>
+        <details>
+          <summary>Ele bloqueia o celular inteiro?</summary>
+          <p>Não. Só os apps que você escolher. Chamadas, alarme e os apps que você marcar como essenciais (tipo WhatsApp para atender ligação) continuam funcionando durante a tarefa.</p>
+        </details>
+        <details>
+          <summary>Meus dados vão para algum servidor?</summary>
+          <p>Não. Tudo fica no seu telefone, sem conta e sem nuvem.</p>
+        </details>
+        <details>
+          <summary>Funciona no iPhone?</summary>
+          <p>Ainda não. A primeira versão é Android; o iOS depende da API de Tempo de Uso, que vem depois.</p>
+        </details>
+        <details>
+          <summary>Preciso instalar pela Play Store?</summary>
+          <p>Não. O APK é baixado direto deste site, sem loja e sem taxa no meio do caminho.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="baixar">
+    <div class="wrap">
+      <div class="download reveal">
+        <div>
+          <h2>Baixe direto daqui.</h2>
+          <p>O APK ainda está em construção. Quando sair, o link aparece aqui mesmo — sem loja, sem taxa, instalado direto do site.</p>
+        </div>
+        <span class="pill light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          APK em breve
+        </span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-word">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#111111"/><path d="M186 246v-38c0-39 31-70 70-70s70 31 70 70v38" fill="none" stroke="#F5F0E6" stroke-width="30" stroke-linecap="round"/><rect x="150" y="238" width="212" height="168" rx="36" fill="#F5F0E6"/><path d="M236 276h40l-20 27z" fill="#111111"/><path d="M236 368h40l-20-27z" fill="#111111"/><rect x="250" y="300" width="12" height="44" rx="6" fill="#111111"/></svg>
+    Só Depois
+  </div>
+  <div class="foot-meta">
+    <span>Feito por Gabriel dos Santos. Para mim. E agora para quem se atrasa do mesmo jeito.</span>
+    <span>Android 8+ · PT-BR · grátis · sem conta</span>
+  </div>
+</footer>
+
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<script>
+(function () {
+  var count = document.getElementById('demo-count');
+  var ring = document.getElementById('demo-ring');
+  var bar = document.getElementById('demo-bar');
+  var label = document.getElementById('demo-label');
+  var shackle = document.getElementById('demo-shackle');
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('#demo-apps .app'));
+  var total = 20 * 60;
+  var left = total;
+  var hold = 0;
+  var C = 2 * Math.PI * 52;
+  ring.style.strokeDasharray = C;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function render() {
+    var done = left <= 0;
+    count.textContent = done ? '0:00' : Math.floor(left / 60) + ':' + pad(left % 60);
+    var p = 1 - left / total;
+    ring.style.strokeDashoffset = (C * (1 - p)).toFixed(1);
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    label.textContent = done ? 'Tarefa concluída' : 'Tarefa em andamento';
+    shackle.style.transform = done ? 'translateY(-9px) rotate(-26deg)' : 'none';
+    shackle.style.transformOrigin = '50% 100%';
+    tiles.forEach(function (t) { t.classList.toggle('unlocked', done); });
+  }
+
+  render();
+  if (!reduced) {
+    setInterval(function () {
+      if (left > 0) { left--; render(); }
+      else { hold++; if (hold > 4) { hold = 0; left = total; render(); } }
+    }, 1000);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el, i) {
+    el.style.transitionDelay = ((i % 3) * 80) + 'ms';
+    io.observe(el);
+  });
+
+  var copy = document.getElementById('copy-pix');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText('+5598985189060').then(function () {
+        copy.textContent = 'copiado';
+        setTimeout(function () { copy.textContent = 'copiar'; }, 1500);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
