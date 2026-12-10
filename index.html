@@ -46,40 +46,7 @@
   .pill svg{width:16px;height:16px}
   @media(max-width:760px){.nav-links{display:none}}
 
-  .hero{position:relative; padding:72px 0 8px}
-  .hero > :not(.sky){position:relative; z-index:1}
-  .sky{
-    position:absolute; left:-24px; right:-24px; top:-64px; bottom:-40px;
-    overflow:hidden; pointer-events:none;
-  }
-  .sun{
-    position:absolute; width:440px; height:440px; border-radius:50%;
-    left:68%; top:-80px; transform:translateX(-50%) translateY(var(--lift, 0px));
-    background:radial-gradient(circle at 50% 55%, #FFE3B8 0%, #FFC274 30%, #FF8A3D 52%, rgba(255,138,61,0) 72%);
-    animation:sun-breathe 9s ease-in-out infinite alternate;
-  }
-  @keyframes sun-breathe{from{opacity:.72}to{opacity:.95}}
-  .rays{
-    position:absolute; width:760px; height:760px; left:68%; top:-240px;
-    transform:translateX(-50%);
-    background:repeating-conic-gradient(rgba(255,138,61,.20) 0 .6deg, transparent .6deg 14deg);
-    -webkit-mask-image:radial-gradient(circle, transparent 30%, black 34%, black 52%, transparent 56%);
-    mask-image:radial-gradient(circle, transparent 30%, black 34%, black 52%, transparent 56%);
-    animation:rays-spin 140s linear infinite;
-    opacity:.45;
-  }
-  @keyframes rays-spin{to{transform:translateX(-50%) rotate(360deg)}}
-  .haze{
-    position:absolute; border-radius:50%; filter:blur(34px);
-    background:radial-gradient(closest-side, rgba(255,176,87,.18), transparent);
-  }
-  .haze.h1{width:300px; height:120px; left:4%; top:120px; animation:haze-drift 26s ease-in-out infinite alternate}
-  .haze.h2{width:380px; height:150px; left:50%; top:260px; animation:haze-drift 34s ease-in-out infinite alternate-reverse}
-  @keyframes haze-drift{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
-  @media(max-width:860px){
-    .sun{width:320px; height:320px; left:55%; top:-70px}
-    .rays{width:560px; height:560px; left:55%; top:-190px}
-  }
+  .hero{padding:72px 0 8px}
   .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px}
   .tag{
     font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
@@ -285,7 +252,6 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{transition:none}
     .marquee-track{animation:none}
-    .sun,.rays,.haze{animation:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -311,12 +277,6 @@
 
 <main>
   <section class="hero wrap" style="padding-top:72px">
-    <div class="sky" id="sky" aria-hidden="true">
-      <div class="sun"></div>
-      <div class="rays"></div>
-      <div class="haze h1"></div>
-      <div class="haze h2"></div>
-    </div>
     <div class="hero-tags">
       <span class="tag solid">Foco para Android</span>
       <span class="tag">grátis</span>
@@ -627,32 +587,6 @@
       if (left > 0) { left--; render(); }
       else { hold++; if (hold > 4) { hold = 0; left = total; render(); } }
     }, 1000);
-  }
-
-  var sky = document.getElementById('sky');
-  var hero = document.querySelector('.hero');
-  var skyTicking = false;
-
-  function skyApply() {
-    skyTicking = false;
-    if (!sky || !hero) return;
-    var rect = hero.getBoundingClientRect();
-    var total = Math.max(1, rect.height + window.innerHeight * 0.6);
-    var p = Math.min(1, Math.max(0, -rect.top / total));
-    sky.style.setProperty('--lift', (-80 * p).toFixed(1) + 'px');
-    sky.style.opacity = (1 - p * 0.85).toFixed(2);
-  }
-
-  function skyScroll() {
-    if (document.hidden) { skyApply(); }
-    else if (!skyTicking) { skyTicking = true; requestAnimationFrame(skyApply); }
-  }
-
-  if (sky && hero) {
-    window.addEventListener('scroll', skyScroll, { passive: true });
-    document.addEventListener('scroll', skyScroll, { capture: true, passive: true });
-    window.addEventListener('resize', skyScroll);
-    skyApply();
   }
 
   var io = new IntersectionObserver(function (entries) {
