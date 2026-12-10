@@ -84,6 +84,17 @@
   @keyframes dot-pulse{0%,100%{opacity:.45; transform:scale(.85)}50%{opacity:1; transform:scale(1.2)}}
   .hero-note{color:var(--muted); font-size:14px; margin-top:20px; letter-spacing:.01em}
   .hero-note b{color:var(--ink)}
+  @media(max-width:520px){
+    .hero-cards{gap:14px}
+    .fc-phone{padding:5px}
+    .phone{width:88px; height:176px; border-radius:16px}
+    .phone::after{width:30px; height:7px; top:6px}
+    .screen{padding:16px 6px 6px; border-radius:12px}
+    .fc-chip{font-size:16px; padding:9px 13px}
+    .mini-tiles{grid-template-columns:repeat(3, 18px); gap:4px}
+    .mini-tile{width:18px; height:18px; border-radius:6px}
+    .mini-tile::after{width:4px; height:4px; right:3px; top:3px}
+  }
 
   .phone{
     position:relative; width:110px; height:220px; border-radius:20px;
