@@ -210,8 +210,8 @@
   .download h2{font-size:clamp(36px, 7vw, 90px); color:var(--bg)}
   .download h2 span{color:var(--accent)}
   .download p{color:rgba(247,246,242,.6); margin:18px auto 30px; max-width:46ch; font-size:15px}
-  .download .pill{background:var(--bg); color:var(--ink); border-color:var(--bg); cursor:default}
-  .download .pill:hover{transform:none}
+  .download .pill{background:var(--bg); color:var(--ink); border-color:var(--bg)}
+  .download .pill:hover{transform:translateY(-1px)}
 
   footer.wrap{padding-top:48px; padding-bottom:44px}
   .foot-word{
@@ -248,7 +248,7 @@
       <a href="#apoiar">apoiar</a>
       <a href="#perguntas">perguntas</a>
     </nav>
-    <a class="pill" href="#baixar">baixar apk</a>
+    <a class="pill" href="SoDepois.apk" download>baixar apk</a>
   </div>
 </header>
 
@@ -441,11 +441,11 @@
     <div class="wrap">
       <div class="download reveal">
         <h2>baixe direto <span>daqui.</span></h2>
-        <p>O APK ainda está em construção. Quando sair, o link aparece aqui mesmo — sem loja, sem taxa, instalado direto do site.</p>
-        <span class="pill">
+        <p>Android 8+. Sem loja, sem taxa: baixe e instale direto do site (o Android vai pedir para permitir a instalação de apps de fontes desconhecidas).</p>
+        <a class="pill" href="SoDepois.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          APK em breve
-        </span>
+          baixar o apk
+        </a>
       </div>
     </div>
   </section>
