@@ -64,6 +64,28 @@
     font-weight:800; position:relative; z-index:3; white-space:nowrap;
   }
   .wordmark span{color:var(--accent)}
+  .bg-strip{
+    position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+    height:220px; overflow:hidden; opacity:.16; pointer-events:none; z-index:1;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+  }
+  .bg-strip-track{display:flex; gap:18px; align-items:center; width:max-content; height:100%; animation:strip 46s linear infinite}
+  .bg-card{
+    width:150px; height:196px; border-radius:22px; flex:none;
+    border:1px solid rgba(255,255,255,.16); background:rgba(22,18,16,.9);
+    display:flex; align-items:center; justify-content:center; color:var(--text);
+  }
+  .bg-card:nth-child(odd){transform:rotate(-2deg)}
+  .bg-card:nth-child(even){transform:rotate(2deg)}
+  .bg-card svg{width:52px; height:52px; opacity:.85}
+  .bc-t{font-size:34px; font-weight:800; letter-spacing:-.03em}
+  .bc-t.hot{color:var(--accent)}
+  .bc-w{font-size:22px; font-weight:800; letter-spacing:-.04em; white-space:nowrap}
+  .bc-grid{display:grid; grid-template-columns:repeat(2, 34px); gap:8px}
+  .bc-grid i{width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.14); position:relative}
+  .bc-grid i::after{content:""; position:absolute; right:5px; top:5px; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+  @keyframes strip{to{transform:translateX(-50%)}}
   .fc{
     background:var(--paper); border:1px solid var(--line); border-radius:18px;
     box-shadow:0 2px 4px rgba(31,27,26,.06), 0 14px 30px rgba(31,27,26,.10), 0 30px 60px rgba(31,27,26,.08);
@@ -240,7 +262,8 @@
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){
     .reveal{transition:none}
-    .fc,.mini-tile::after{animation:none}
+    .marquee-track{animation:none}
+    .bg-strip-track{animation:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -267,6 +290,18 @@
 <main>
   <section class="hero wrap" id="topo" style="padding-top:70px; border-top:none">
     <div class="hero-stage">
+      <div class="bg-strip" aria-hidden="true">
+        <div class="bg-strip-track">
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+          <div class="bg-card"><span class="bc-t">20:00</span></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/></svg></div>
+          <div class="bg-card"><div class="bc-grid"><i></i><i></i><i></i><i></i></div></div>
+          <div class="bg-card"><span class="bc-t hot">0:00</span></div>
+          <div class="bg-card"><span class="bc-w">só depois.</span></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8v8l6-4z"/></svg></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+        </div>
+      </div>
       <h1 class="wordmark">só depois<span>.</span></h1>
     </div>
     <p class="hero-note"><b>Seu celular só abre depois da tarefa.</b> App de foco para Android · grátis · sem conta</p>
@@ -518,6 +553,9 @@
     el.style.transitionDelay = ((i % 3) * 80) + 'ms';
     io.observe(el);
   });
+
+  var strip = document.querySelector('.bg-strip-track');
+  if (strip) strip.innerHTML += strip.innerHTML;
 
   var copy = document.getElementById('copy-pix');
   if (copy) {
