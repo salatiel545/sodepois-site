@@ -79,7 +79,7 @@
   .wordmark span{color:var(--accent)}
   .bg-strip{
     position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
-    height:220px; overflow:hidden; opacity:.28; pointer-events:none; z-index:1;
+    height:220px; overflow:hidden; opacity:.5; pointer-events:none; z-index:1;
     -webkit-mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
     mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
   }
@@ -92,8 +92,9 @@
   }
   .bg-card:nth-child(odd){transform:rotate(-2deg)}
   .bg-card:nth-child(even){transform:rotate(2deg)}
-  .bg-card svg{width:52px; height:52px; opacity:.85}
-  .bc-t{font-size:34px; font-weight:800; letter-spacing:-.03em}
+  .bg-card svg{width:64px; height:64px; opacity:1}
+  .bg-card:nth-child(3n) svg{color:var(--accent)}
+  .bc-t{font-size:40px; font-weight:800; letter-spacing:-.03em}
   .bc-t.hot{color:var(--accent)}
   .bc-w{font-size:22px; font-weight:800; letter-spacing:-.04em; white-space:nowrap}
   .bc-grid{display:grid; grid-template-columns:repeat(2, 34px); gap:8px}
