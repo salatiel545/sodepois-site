@@ -92,6 +92,8 @@
   }
   .bg-card:nth-child(odd){transform:rotate(-2deg)}
   .bg-card:nth-child(even){transform:rotate(2deg)}
+  .bg-card:nth-child(4n){background:#FFF1E2}
+  .bg-card:nth-child(4n+3){background:#FBF3E6}
   .bg-card svg{width:64px; height:64px; opacity:1}
   .bg-card:nth-child(3n) svg{color:var(--accent)}
   .bc-t{font-size:40px; font-weight:800; letter-spacing:-.03em}
@@ -308,14 +310,14 @@
     <div class="hero-stage">
       <div class="bg-strip" aria-hidden="true">
         <div class="bg-strip-track">
-          <div class="bg-card"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></div>
+          <div class="bg-card"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1F1B1A"/><path d="M186 246v-38c0-39 31-70 70-70s70 31 70 70v38" fill="none" stroke="#F7F6F2" stroke-width="30" stroke-linecap="round"/><rect x="150" y="238" width="212" height="168" rx="36" fill="#F7F6F2"/><path d="M236 276h40l-20 27z" fill="#1F1B1A"/><path d="M236 368h40l-20-27z" fill="#1F1B1A"/><rect x="250" y="300" width="12" height="44" rx="6" fill="#1F1B1A"/></svg></div>
           <div class="bg-card"><span class="bc-t">20:00</span></div>
-          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/></svg></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E8E1D3" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 7.8 4.5" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round"/></svg></div>
           <div class="bg-card"><div class="bc-grid"><i></i><i></i><i></i><i></i></div></div>
           <div class="bg-card"><span class="bc-t hot">0:00</span></div>
-          <div class="bg-card"><span class="bc-w">só depois.</span></div>
-          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8v8l6-4z"/></svg></div>
-          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <div class="bg-card"><span class="bc-w">só depois<span style="color:var(--accent)">.</span></span></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1F1B1A"/><path d="M10 8v8l6-4z" fill="#F7F6F2"/></svg></div>
+          <div class="bg-card"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#1F1B1A" stroke-width="2"/><path d="M12 9v4l3 2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/><path d="M9 2h6" stroke="#1F1B1A" stroke-width="2" stroke-linecap="round"/></svg></div>
         </div>
       </div>
       <h1 class="wordmark">só depois<span>.</span></h1>
