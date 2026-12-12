@@ -79,15 +79,16 @@
   .wordmark span{color:var(--accent)}
   .bg-strip{
     position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
-    height:220px; overflow:hidden; opacity:.16; pointer-events:none; z-index:1;
+    height:220px; overflow:hidden; opacity:.28; pointer-events:none; z-index:1;
     -webkit-mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
     mask-image:linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
   }
   .bg-strip-track{display:flex; gap:18px; align-items:center; width:max-content; height:100%; animation:strip 46s linear infinite}
   .bg-card{
     width:150px; height:196px; border-radius:22px; flex:none;
-    border:1px solid rgba(255,255,255,.16); background:rgba(22,18,16,.9);
-    display:flex; align-items:center; justify-content:center; color:var(--text);
+    border:1px solid var(--line); background:var(--paper);
+    display:flex; align-items:center; justify-content:center; color:var(--ink);
+    box-shadow:0 14px 30px rgba(31,27,26,.08);
   }
   .bg-card:nth-child(odd){transform:rotate(-2deg)}
   .bg-card:nth-child(even){transform:rotate(2deg)}
@@ -96,7 +97,7 @@
   .bc-t.hot{color:var(--accent)}
   .bc-w{font-size:22px; font-weight:800; letter-spacing:-.04em; white-space:nowrap}
   .bc-grid{display:grid; grid-template-columns:repeat(2, 34px); gap:8px}
-  .bc-grid i{width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.14); position:relative}
+  .bc-grid i{width:34px; height:34px; border-radius:10px; background:rgba(31,27,26,.06); border:1px solid rgba(31,27,26,.12); position:relative}
   .bc-grid i::after{content:""; position:absolute; right:5px; top:5px; width:5px; height:5px; border-radius:50%; background:var(--accent)}
   @keyframes strip{to{transform:translateX(-50%)}}
   .fc{
