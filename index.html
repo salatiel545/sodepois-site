@@ -56,8 +56,9 @@
   }
   .cine-video{
     position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%;
-    object-fit:cover; object-position:bottom center; opacity:.9;
+    object-fit:cover; object-position:bottom center; opacity:0; transition:opacity .8s ease;
   }
+  .cine-video.is-ready{opacity:.9}
   .cine-inner{position:relative; z-index:1}
   .cine-kicker{color:#A69C8F; text-transform:uppercase; letter-spacing:.18em; font-size:12px; font-weight:800; margin-bottom:18px}
   .cine-title{color:#F6F1E9; font-size:clamp(40px, 7vw, 92px); line-height:.96; letter-spacing:-.05em; margin-bottom:30px; font-weight:800}
@@ -277,11 +278,54 @@
     transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
   }
   .reveal.in{opacity:1; transform:none}
+
+  .glass{
+    position:relative; overflow:hidden;
+    background:rgba(255,255,255,.04);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.12);
+  }
+  .glass::before{
+    content:""; position:absolute; top:0; left:0; right:0; bottom:0; border-radius:inherit; padding:1.4px;
+    background:linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.15) 80%, rgba(255,255,255,.45) 100%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    pointer-events:none;
+  }
+  .cine-kicker.glass{display:inline-block; padding:8px 16px; border-radius:999px}
+
+  .bt-word{
+    display:inline-block; opacity:0; filter:blur(10px); transform:translateY(24px);
+    transition:opacity .7s cubic-bezier(.16,1,.3,1), filter .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .bt-word.in{opacity:1; filter:blur(0); transform:none}
+
+  .mascara{height:160vh; padding:0}
+  .mascara-sticky{position:sticky; top:0; height:100vh; overflow:hidden}
+  .cena{
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+    text-align:center; padding:0 24px;
+  }
+  .cena.depois{background:var(--bg); color:var(--ink)}
+  .cena.antes{background:#0A0908; color:#F6F1E9; clip-path:circle(150% at 50% 50%)}
+  .m-titulo{font-size:clamp(30px, 6vw, 64px); font-weight:800; letter-spacing:-.04em; line-height:1}
+  .m-sub{color:var(--muted); font-size:14px; max-width:40ch}
+  .cena.antes .m-sub{color:#A69C8F}
+  .m-label{display:inline-flex; padding:8px 16px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+  .m-label.ink{background:var(--ink); color:var(--bg)}
+  .caos{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:540px}
+  .caos span{border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); border-radius:999px; padding:8px 14px; font-size:13px; color:rgba(255,255,255,.7)}
+  .caos span:nth-child(odd){transform:rotate(-3deg)}
+  .caos span:nth-child(even){transform:rotate(2deg)}
   @media (prefers-reduced-motion: reduce){
     .reveal{transition:none}
     .marquee-track{animation:none}
     .bg-strip-track{animation:none}
     .cine-video{display:none}
+    .bt-word{transition:none; opacity:1; filter:none; transform:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -365,7 +409,7 @@
       <source src="fundo.mp4" type="video/mp4">
     </video>
     <div class="cine-inner wrap">
-      <div class="cine-kicker">o tempo passa. o celular não abre.</div>
+      <div class="cine-kicker glass">o tempo passa. o celular não abre.</div>
       <h2 class="cine-title">mais foco.<br><em>menos rolagem.</em></h2>
       <a class="pill" href="#baixar">baixar o apk</a>
     </div>
@@ -382,12 +426,31 @@
     </div>
   </section>
 
+  <section class="mascara" id="mascara">
+    <div class="mascara-sticky">
+      <div class="cena depois">
+        <div class="m-label ink">com o só depois</div>
+        <div class="m-titulo">Tarefa feita.<br>Celular liberado.</div>
+        <div class="m-sub">O tempo mínimo terminou. Nada de “já fiz” no meio do caminho.</div>
+      </div>
+      <div class="cena antes" id="mascara-antes">
+        <div class="m-label glass">sem o só depois</div>
+        <div class="caos">
+          <span>notificação</span><span>vídeo novo</span><span>mensagem</span>
+          <span>rolagem infinita</span><span>mais um vídeo</span><span>notificação</span>
+          <span>“só mais 5 minutos”</span><span>outra notificação</span>
+        </div>
+        <div class="m-titulo" style="font-size:clamp(22px,4vw,40px)">O celular ganhou.</div>
+      </div>
+    </div>
+  </section>
+
   <section id="problema">
     <div class="wrap">
       <div class="label"><b>01</b> o problema</div>
       <div class="problem">
         <div class="reveal">
-          <h2>Você não se atrasa porque esqueceu. Se atrasa porque o celular ganhou.</h2>
+          <h2 data-blur>Você não se atrasa porque esqueceu. Se atrasa porque o celular ganhou.</h2>
           <p style="margin-top:24px">Acordou às 6h, precisava sair às 7h. Deu tempo de tudo. Menos de resistir à vontade de ouvir uma música primeiro.</p>
           <p>A intenção era boa. Mas intenção perde para impulso — <b>sempre</b>. A saída não é ter mais disciplina: é <b>retirar a escolha do caminho</b>.</p>
         </div>
@@ -415,7 +478,7 @@
   <section id="processo">
     <div class="wrap">
       <div class="label"><b>02</b> como funciona</div>
-      <h2 class="reveal" style="max-width:820px">Três passos. Nenhum atalho.</h2>
+      <h2 class="reveal" data-blur style="max-width:820px">Três passos. Nenhum atalho.</h2>
       <div class="process">
         <div class="proc-item reveal">
           <span class="n">01</span>
@@ -456,7 +519,7 @@
       <div class="label"><b>04</b> apoiar</div>
       <div class="donate reveal">
         <div>
-          <h2>É grátis. Se te ajudou, me ajuda também?</h2>
+          <h2 data-blur>É grátis. Se te ajudou, me ajuda também?</h2>
           <p>Sem assinatura, sem anúncio, sem versão “premium” segurando o que você precisa. O app é mantido por quem se identifica.</p>
           <div class="tiers">
             <span class="tier"><b>R$ 5</b> · um café</span>
@@ -579,9 +642,70 @@
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal').forEach(function (el, i) {
+    if (el.querySelector('[data-blur]')) { el.classList.add('in'); return; }
     el.style.transitionDelay = ((i % 3) * 80) + 'ms';
     io.observe(el);
   });
+
+  document.querySelectorAll('[data-blur]').forEach(function (el) {
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    el.textContent = '';
+    var words = [];
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        node.textContent.split(/\s+/).forEach(function (w) {
+          if (!w) return;
+          var span = document.createElement('span');
+          span.className = 'bt-word';
+          span.textContent = w;
+          el.appendChild(span);
+          el.appendChild(document.createTextNode(' '));
+          words.push(span);
+        });
+      } else if (node.nodeName === 'BR') {
+        el.appendChild(document.createElement('br'));
+      } else {
+        el.appendChild(node);
+      }
+    });
+    var wio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        words.forEach(function (w, i) {
+          w.style.transitionDelay = (i * 90) + 'ms';
+          if (e.isIntersecting) { w.classList.add('in'); } else { w.classList.remove('in'); }
+        });
+      });
+    }, { threshold: 0.2 });
+    wio.observe(el);
+  });
+
+  var mascara = document.getElementById('mascara');
+  var cenaAntes = document.getElementById('mascara-antes');
+  var maskTicking = false;
+  function maskApply() {
+    maskTicking = false;
+    if (!mascara || !cenaAntes) return;
+    var rect = mascara.getBoundingClientRect();
+    var scrollable = mascara.offsetHeight - window.innerHeight;
+    var p = Math.min(1, Math.max(0, scrollable > 0 ? -rect.top / scrollable : 0));
+    cenaAntes.style.clipPath = 'circle(' + Math.max(0, 150 - p * 150).toFixed(1) + '% at 50% 50%)';
+  }
+  function maskScroll() {
+    if (document.hidden) { maskApply(); }
+    else if (!maskTicking) { maskTicking = true; requestAnimationFrame(maskApply); }
+  }
+  if (mascara && cenaAntes) {
+    window.addEventListener('scroll', maskScroll, { passive: true });
+    document.addEventListener('scroll', maskScroll, { capture: true, passive: true });
+    window.addEventListener('resize', maskScroll);
+    maskApply();
+  }
+
+  var cineVideo = document.querySelector('.cine-video');
+  if (cineVideo) {
+    if (cineVideo.readyState >= 2) { cineVideo.classList.add('is-ready'); }
+    else { cineVideo.addEventListener('loadeddata', function () { cineVideo.classList.add('is-ready'); }); }
+  }
 
   var strip = document.querySelector('.bg-strip-track');
   if (strip) strip.innerHTML += strip.innerHTML;
