@@ -233,7 +233,7 @@
   .donate-right{display:flex; flex-direction:column; align-items:center; gap:14px}
   img.qr{display:block; width:172px; height:172px; border-radius:14px; background:#fff; padding:10px; border:1px solid var(--line)}
   .pix-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center}
-  .pix-row code{background:var(--bg); border:1px solid var(--line); padding:9px 13px; border-radius:10px; font-size:12.5px; user-select:all}
+  .pix-row code{background:var(--bg); border:1px solid var(--line); padding:9px 13px; border-radius:10px; font-size:12.5px; user-select:all; max-width:100%; overflow-wrap:anywhere}
   .copy{
     background:var(--ink); color:var(--bg); border:0; font:inherit; font-size:12.5px; font-weight:700;
     padding:10px 15px; border-radius:10px; cursor:pointer;
@@ -529,9 +529,9 @@
           <p style="margin-top:8px;font-size:14px">Quem apoia ganha o selo <b style="color:var(--ink)">Apoiador</b> no app.</p>
         </div>
         <div class="donate-right">
-          <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQMAAABAK/OWAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC20lEQVR4nO2bPbKrMAyFzaSgZAlZSpYWlpalsATKFAx6PudIgftT27w7ckNsPtNoJB9JTik5/s54mMarTG8u3G0bTO8GLJfRiS3p9vTCF8/X3d717SwOb33zOm78MSXdg57M9kqX+jTMx7Dlrc7rxypd3yxJ96RpS0Ckn6/pnfR16Irt8jBQT1tpz6Q70xEH10pXynBK2fxYy20vsu05DiZ9YToUB+lKLYdf1jmWf9MnSTehvw7sgl/WJ444+wEk3ZSmLXd6mNGWVQcOojfsXnC20RGT7kLDpSIeIpey/WRb0eWIg0k3pPF281PKlEvJ02qGi11cpjBJ+vr0ivJEpSZqe5xpjJ5BMz+GuCxJt6eZD+Ms+5xhNz1HzuvHEDUtFEfSLemHUq1ZRsOOyLxG3z3KEZPuQS8KfC/mxTAaPCsUR9jU3NOSbksj/t0U8KAHodbLoKqFhAiK6DD1mvTlaUgKaPtlOmn7ikXVwou6HmOTbkqjPrgNqFaE57GG5FULrw+y9J50B9pWbw9O6ku5p7ke9KA6u1pPui1ddGgx0Emtc/P8WKXW1eoNxZF0W5rH0MeW2rwrl0Jd9hFVi6R70B8pcah1VvxMtqyO6HHQqaSvS0vw8dCy6EtxPfSg3DZibNJNadeDpZAOtS5dqOotC4JmZ7WedCtauRSm41mtYwz2sWXU1pNuSh8qffKOB6sUcyTAnJ+0fdKNaR5DcCkZbfTUlr3dl/cyStL/Ax1U3PGLagWiptLmknRH+rAl190fdQPTOE76JOmG9Gfo5pFJreuO30BPK2oiJt2BdmOha0jVbrwXZtB/N3UNcQNz9qMv6ca0HkhlR1UrimpL/IYKgiVsmvTF6biJzmXPuKQ49vI9aibdky7Fu4e4vVw8L+ZIujPtNXbennC17hW/32yZdBPa4+CdcY+uxcrf8S8OfeT7vweTbkHLkY6U9u560E493VOPMenr0jn+yvgHrxFtxE8zvc0AAAAASUVORK5CYII=" alt="QR code Pix de Gabriel dos Santos" width="172" height="172">
+          <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAADgklEQVR4nO2c3W7rMAyDyYO+/yvzXEiUnfZu7WrHUwdsaZcPjSBYpn4SCj94/fsJ1FRTTTXVVFMfox4AwDgWUbsZIUIUBQIQKJ/15Stsan49AIQPwmtUHAmACIASGJ+Ps/a361Qq/DV5iLHKqMlpXnV1uL9df4ISFWEQACQQFCWAFTMXX+Gfpx7zG46FFD6L5Tb2rve+q6n3qfSX/NsCAxEUwdAgms768hU29UqRJAEiFMZQFhEg48dnLbnCpuLF53qUQ2GJDuSim0/c365TKUgSZGcIEKThG2U4FKA8lrS/XadS1hsCRZER/mJ1AaKDY+1s+vYVNvVKkYjda7gk/kq5Z4W0h9T58npKEFihL4QGACrkRaTMguiK1U3sOpYSIdHCXUD6cMgMhkxMD97FrvMojqJgJlxVgaoqsN/EP7veu5yiJIDpKgpiqQ45Qip2uY6HO1BEiHoxU2R5O2OUOFLJd31+MZXxUNdIKAJZ+S0ZPyfM+9t1KuV8WXBKLHmtZZqMSKelyqY7X15LCQwpyFkfernFxhUJ9aorbCpfUd9I3ReRjxr9k+wsQ5xmBe5g16nU1PICLjoewFz69SdvfFdTH6JIsKq8rP1KFvTZb44yyJIrbGqmorYR9d2xhUVZSqkYcyig64c7UMzyLlNlMIUhkR3mmrrp9bWW4vOO5Q+9c9FpWL7t+cOllOc37LcU7VSOtY1/Yhoo3d+uoynlhMbUVmbOsSmHOjIpU8fDtVSupgqB8qDoFP+oESC73ruWqv6Wh+W9qlJduIfC3MnQ/ZSllOsb8JwG3alMlZjjorl1sfevtVTN97LUH31niugYaZFvIbm/XadS1xFsq3l3k8eayvN6fe1B0Uuo1GA4jTnhlj70sPZt7DqOguTCoaLF5RkAN75UveY6vftfy6gRD8eYTWr61IOWiJxC5P52nUqVPoSL7/UnZwRC4msaGbiDXadSY35+xL3pBqLnuyF6HmAHarqZAZWJxbbm2VEPdnR9Yy11eT7A9a7XiIMWihddv79dp1LPzweYa775mznRMWVg+9t1KnV9PkD2KEdTTJmTiRcxsr9dp1KX+83zcQAl5zWeuiEXfDseLqUu/tI4IOtu2BzO5lS439+uw6m6BdYdf0gVFl1PzMnRNVfYFIDr/IasLKrOkeV6F+5rAe5v16nUy/MBfvG7mmqqqaaaaupT1H9s8wD6RPQiigAAAABJRU5ErkJggg==" alt="QR code Pix de Gabriel dos Santos" width="172" height="172">
           <div class="pix-row">
-            <code id="pix-key">+55 98 98518-9060</code>
+            <code id="pix-key">fbfb1aaa-e57f-4f14-988f-a631fee017c8</code>
             <button class="copy" id="copy-pix">copiar</button>
           </div>
           <a class="kofi" href="#" onclick="return false">ou apoie pelo Ko-fi →</a>
@@ -713,7 +713,7 @@
   var copy = document.getElementById('copy-pix');
   if (copy) {
     copy.addEventListener('click', function () {
-      navigator.clipboard.writeText('+5598985189060').then(function () {
+      navigator.clipboard.writeText('fbfb1aaa-e57f-4f14-988f-a631fee017c8').then(function () {
         copy.textContent = 'copiado';
         setTimeout(function () { copy.textContent = 'copiar'; }, 1500);
       });
