@@ -721,5 +721,122 @@
   }
 })();
 </script>
+<script>
+(() => {
+  const canvas = document.createElement("canvas");
+  canvas.id = "focus-particles";
+  canvas.setAttribute("aria-hidden", "true");
+
+  Object.assign(canvas.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    right: "0",
+    bottom: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
+    zIndex: "-1",
+    opacity: "0.55"
+  });
+
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationId;
+  let lastFrame = 0;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isMobile = () => window.innerWidth < 768;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const amount = isMobile() ? 28 : 55;
+    particles = Array.from({ length: amount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.5 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.22,
+      speedY: (Math.random() - 0.5) * 0.22,
+      alpha: Math.random() * 0.35 + 0.15
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach((p, i) => {
+      p.x += p.speedX;
+      p.y += p.speedY;
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 106, 26, ${p.alpha})`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const other = particles[j];
+        const dx = p.x - other.x;
+        const dy = p.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 115) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.strokeStyle = `rgba(255, 90, 31, ${0.09 * (1 - distance / 115)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    });
+  }
+
+  function animate(timestamp) {
+    if (timestamp - lastFrame < 30) {
+      animationId = requestAnimationFrame(animate);
+      return;
+    }
+    lastFrame = timestamp;
+    draw();
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function start() {
+    cancelAnimationFrame(animationId);
+    resize();
+    if (reduceMotion.matches) {
+      draw();
+      return;
+    }
+    animationId = requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("resize", start);
+  reduceMotion.addEventListener("change", start);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationId);
+    } else {
+      start();
+    }
+  });
+
+  start();
+})();
+</script>
 </body>
 </html>
