@@ -340,9 +340,18 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.journey-device-card,.journey-float,.journey-visual:before,.foot-word{transform:none!important}.reveal{opacity:1;transform:none}.bt-word{opacity:1;filter:none;transform:none}}
 
 @media(prefers-reduced-motion:reduce){#mascara{height:auto}.mascara-sticky{position:relative;height:auto}.mascara .cena{position:relative;min-height:60svh}.mascara .cena.antes{display:none}.journey-step{opacity:1;transform:none}.journey-device-card,.journey-float,.journey-visual:before{transform:none!important}}
+  /* celular 3D — camada fixa que desce com a rolagem */
+  #phone3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block;opacity:.45}
+  .fc-phone{display:none!important}
+  .phone[hidden]{display:none!important}
+
 </style>
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="phone3d.js">
 </head>
 <body>
+<canvas id="phone3d" aria-hidden="true"></canvas>
 <header>
 <div class="wrap nav">
 <a class="brand" href="#topo">
@@ -356,7 +365,7 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 <a href="#apoiar">apoiar</a>
 <a href="#perguntas">perguntas</a>
 </nav>
-<a class="pill" download="" href="https://salatiel545.github.io/sodepois-site/SoDepois.apk">baixar apk</a>
+<a class="pill" download="" href="SoDepois.apk">baixar apk</a>
 </div>
 </header>
 <main>
@@ -376,10 +385,10 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 </div>
 <h1 class="wordmark">só depois<span>.</span></h1>
 </div>
-<p class="hero-note"><b>Seu celular só abre depois da tarefa.</b> App de foco para Android · grátis · sem conta</p><div class="hero-actions"><a class="pill" download="" href="https://salatiel545.github.io/sodepois-site/SoDepois.apk">baixar o apk</a><a class="quiet" href="#processo">entenda como funciona</a></div>
+<p class="hero-note"><b>Seu celular só abre depois da tarefa.</b> App de foco para Android · grátis · sem conta</p><div class="hero-actions"><a class="pill" download="" href="SoDepois.apk">baixar o apk</a><a class="quiet" href="#processo">entenda como funciona</a></div>
 <div aria-hidden="true" class="hero-cards">
 <div class="fc fc-phone">
-<div class="phone">
+<div class="phone" id="demo-phone" hidden>
 <div class="screen">
 <div class="snap">
 <svg aria-hidden="true" viewbox="0 0 64 64">
@@ -415,7 +424,7 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 </section>
 <section aria-label="O foco em três momentos" id="journey"><div class="journey-shell"><div aria-hidden="true" class="journey-visual"><span class="journey-float one">apps bloqueados</span><div class="journey-device-card"><div class="phone"><div class="screen"><div class="snap"><svg viewbox="0 0 64 64"><g id="journey-shackle"><path d="M20 30v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"></path></g><rect fill="currentColor" height="26" rx="8" width="36" x="14" y="30"></rect><circle cx="32" cy="41" fill="#090909" r="3.5"></circle><rect fill="#090909" height="8" rx="1.5" width="3" x="30.5" y="42"></rect></svg></div><div class="task-label">em andamento</div><div class="countdown" id="journey-count">20:00</div><div class="task-chip">tomar banho · 20 min</div><div class="progress"><i id="journey-bar"></i></div><div class="app-grid" id="journey-apps"><div class="app"><span class="glyph">▶</span><span class="lock">▣</span></div><div class="app"><span class="glyph">♫</span><span class="lock">▣</span></div><div class="app"><span class="glyph">●</span><span class="lock">▣</span></div><div class="app"><span class="glyph">▤</span><span class="lock">▣</span></div><div class="app"><span class="glyph">◎</span><span class="lock">▣</span></div><div class="app"><span class="glyph">▷</span><span class="lock">▣</span></div></div></div></div><span class="journey-float two" id="journey-float-time">tempo de foco · 20 min</span></div><div class="journey-copy"><p class="journey-eyebrow">um pouco de espaço entre você e a distração</p><h2>O foco não precisa depender da força de vontade.</h2><article class="journey-step active" data-stage="0"><span class="step-no">01 / escolha</span><h3>Uma tarefa. Um tempo.</h3><p>Defina o que precisa fazer e o tempo mínimo. O cronômetro começa junto com o compromisso.</p></article><article class="journey-step" data-stage="1"><span class="step-no">02 / foco</span><h3>Os apps escolhidos ficam bloqueados.</h3><p>Enquanto o tempo corre, os aplicativos que você selecionou não abrem. Chamadas e itens essenciais continuam disponíveis.</p></article><article class="journey-step" data-stage="2"><span class="step-no">03 / liberação</span><h3>O tempo termina. O acesso volta.</h3><p>Sem botão de “já fiz”: o desbloqueio acontece quando o período definido chega ao fim.</p></article></div></div></div></section><section class="cine" id="cine">
 <video aria-hidden="true" autoplay="" class="cine-video" loop="" muted="" playsinline="">
-<source src="https://salatiel545.github.io/sodepois-site/fundo.mp4" type="video/mp4"/>
+<source src="fundo.mp4" type="video/mp4"/>
 </video>
 <div class="cine-inner wrap">
 <div class="cine-kicker glass">o tempo passa. o celular não abre.</div>
@@ -581,7 +590,7 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 <div class="download reveal">
 <h2>baixe direto <span>daqui.</span></h2>
 <p>Android 8+. Sem loja, sem taxa: baixe e instale direto do site (o Android vai pedir para permitir a instalação de apps de fontes desconhecidas).</p>
-<a class="pill" download="" href="https://salatiel545.github.io/sodepois-site/SoDepois.apk">
+<a class="pill" download="" href="SoDepois.apk">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
           baixar o apk
         </a>
@@ -593,7 +602,7 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 <div class="foot-word">só depois<span>.</span></div>
 <div class="foot-meta">
 <span>feito por Gabriel dos Santos · para mim · e agora para quem se atrasa do mesmo jeito</span>
-<span>android 8+ · pt-br · grátis · sem conta · <a href="https://salatiel545.github.io/sodepois-site/privacidade.html" style="text-decoration:underline">privacidade</a></span>
+<span>android 8+ · pt-br · grátis · sem conta · <a href="privacidade.html" style="text-decoration:underline">privacidade</a></span>
 </div>
 </footer>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -746,5 +755,14 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 })();
 </script>
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/geometries/RoundedBoxGeometry.js": "./vendor/RoundedBoxGeometry.js"
+  }
+}
+</script>
+<script type="module" src="phone3d.js" fetchpriority="high"></script>
 </body>
 </html>
