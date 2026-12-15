@@ -477,6 +477,12 @@ function frame() {
 
   const p = progress;
 
+  // como a ave: vem de longe voando até a câmera e "se carrega" ao chegar perto
+  const approach = Math.min(1, Math.max(0, scrollY / (view.vh * 1.1)));
+  const ease = 1 - Math.pow(1 - approach, 3);
+  phone.scale.setScalar(reduced ? 1 : 0.45 + 0.55 * ease);
+  screenFront.material.opacity = 0.2 + 0.8 * ease;
+
   phone.position.x = (screenX - view.vw / 2) / view.pxPerUnit;
   phone.position.y = -(screenY - view.vh / 2) / view.pxPerUnit;
   phoneShadow.visible = phone.visible;
