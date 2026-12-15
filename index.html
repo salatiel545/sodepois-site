@@ -764,5 +764,14 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 }
 </script>
 <script type="module" src="phone3d.js" fetchpriority="high"></script>
+<script>
+setTimeout(function () {
+  if (window.__phone3dReady) return;
+  var fc = document.querySelector('.fc-phone');
+  if (fc) fc.style.setProperty('display', 'block', 'important');
+  var p = document.getElementById('demo-phone');
+  if (p) p.removeAttribute('hidden');
+}, 4000);
+</script>
 </body>
 </html>

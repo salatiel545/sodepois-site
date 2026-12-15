@@ -25,7 +25,7 @@ function fallback() {
   // sem WebGL: volta para o mockup original do site
   if (demoPhone) demoPhone.removeAttribute('hidden');
   const fc = document.querySelector('.fc-phone');
-  if (fc) fc.style.setProperty('display', '', 'important');
+  if (fc) fc.style.setProperty('display', 'block', 'important');
   if (canvas) canvas.remove();
 }
 
@@ -41,11 +41,6 @@ try {
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 
 canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
-canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
-window.addEventListener('pagehide', function () {
-  cancelAnimationFrame(rafId);
-  try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {}
-});
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 
@@ -496,5 +491,6 @@ function frame() {
   }
 
   renderer.render(scene, camera);
+  window.__phone3dReady = true;
 }
 rafId = requestAnimationFrame(frame);
