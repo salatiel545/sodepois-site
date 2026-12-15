@@ -688,24 +688,68 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
 
   var mascara = document.getElementById('mascara');
   var cenaAntes = document.getElementById('mascara-antes');
-  var maskTicking = false;
-  function maskApply() {
-    maskTicking = false;
-    if (!mascara || !cenaAntes) return;
-    var rect = mascara.getBoundingClientRect();
-    var scrollable = mascara.offsetHeight - window.innerHeight;
-    var p = Math.min(1, Math.max(0, scrollable > 0 ? -rect.top / scrollable : 0));
-    cenaAntes.style.clipPath = 'circle(' + Math.max(0, 150 - p * 150).toFixed(1) + '% at 50% 50%)';
+  var caos = cenaAntes ? cenaAntes.querySelector('.caos') : null;
+  var mark = document.querySelector('.wordmark');
+  var hero = document.querySelector('.hero');
+  var maskTarget = 0, maskCurrent = 0;
+  var flyTarget = 0, flyCurrent = 0;
+  var smoothId = 0;
+
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+
+  function sectionProgress(el) {
+    var rect = el.getBoundingClientRect();
+    var scrollable = el.offsetHeight - window.innerHeight;
+    return clamp01(scrollable > 0 ? -rect.top / scrollable : 0);
   }
-  function maskScroll() {
-    if (document.hidden) { maskApply(); }
-    else if (!maskTicking) { maskTicking = true; requestAnimationFrame(maskApply); }
+
+  function paint() {
+    if (cenaAntes) {
+      cenaAntes.style.clipPath = 'circle(' + Math.max(0, 150 - maskCurrent * 150).toFixed(1) + '% at 50% 50%)';
+      if (caos) {
+        caos.style.transform = 'scale(' + (1.14 - maskCurrent * 0.14).toFixed(3) + ')';
+        caos.style.opacity = (0.55 + maskCurrent * 0.45).toFixed(2);
+      }
+    }
+    if (!reduced && mark) {
+      mark.style.transform = 'translateX(-.035em) scale(' + (1 + flyCurrent * 0.5).toFixed(3) + ')';
+      mark.style.opacity = (1 - flyCurrent).toFixed(3);
+    }
   }
-  if (mascara && cenaAntes) {
-    window.addEventListener('scroll', maskScroll, { passive: true });
-    document.addEventListener('scroll', maskScroll, { capture: true, passive: true });
-    window.addEventListener('resize', maskScroll);
-    maskApply();
+
+  function smooth() {
+    smoothId = 0;
+    maskCurrent += (maskTarget - maskCurrent) * 0.16;
+    flyCurrent += (flyTarget - flyCurrent) * 0.16;
+    if (Math.abs(maskTarget - maskCurrent) < 0.002) maskCurrent = maskTarget;
+    if (Math.abs(flyTarget - flyCurrent) < 0.002) flyCurrent = flyTarget;
+    paint();
+    if (maskCurrent !== maskTarget || flyCurrent !== flyTarget) smoothId = requestAnimationFrame(smooth);
+  }
+
+  function readScroll() {
+    if (mascara) maskTarget = sectionProgress(mascara);
+    if (hero) {
+      var rect = hero.getBoundingClientRect();
+      flyTarget = clamp01(-rect.top / Math.max(1, rect.height * 0.8));
+    }
+    if (document.hidden) {
+      maskCurrent = maskTarget;
+      flyCurrent = flyTarget;
+      paint();
+      return;
+    }
+    if (!smoothId) smoothId = requestAnimationFrame(smooth);
+  }
+
+  if (mascara || hero) {
+    window.addEventListener('scroll', readScroll, { passive: true });
+    document.addEventListener('scroll', readScroll, { capture: true, passive: true });
+    window.addEventListener('resize', readScroll);
+    readScroll();
+    maskCurrent = maskTarget;
+    flyCurrent = flyTarget;
+    paint();
   }
 
   var cineVideo = document.querySelector('.cine-video');
