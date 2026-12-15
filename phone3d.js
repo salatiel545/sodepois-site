@@ -36,11 +36,24 @@ try {
 } catch (err) {
   console.error('WebGL indisponível:', err);
   fallback();
+  try {
+    if (!sessionStorage.getItem('sodepois-3d-retry')) {
+      sessionStorage.setItem('sodepois-3d-retry', '1');
+      setTimeout(function () { location.reload(); }, 600);
+    }
+  } catch (e) {}
   throw err;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 
 canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+window.addEventListener('pagehide', function () {
+  cancelAnimationFrame(rafId);
+  try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {}
+});
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) location.reload();
+});
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 
@@ -505,5 +518,6 @@ function frame() {
 
   renderer.render(scene, camera);
   window.__phone3dReady = true;
+  try { sessionStorage.removeItem('sodepois-3d-retry'); } catch (e) {}
 }
 rafId = requestAnimationFrame(frame);
