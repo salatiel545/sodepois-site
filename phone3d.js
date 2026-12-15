@@ -5,8 +5,8 @@
    ao carregar. A tela espelha o demo do site (contagem,
    barra e bloqueio dos apps).
    ========================================================= */
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as THREE from './vendor/three.module.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
 const canvas = document.getElementById('phone3d');
 const demoPhone = document.getElementById('demo-phone');
