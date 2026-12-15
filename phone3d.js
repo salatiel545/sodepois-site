@@ -32,13 +32,20 @@ function fallback() {
 /* ================= RENDERIZADOR ================= */
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
 } catch (err) {
   console.error('WebGL indisponível:', err);
   fallback();
   throw err;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+
+canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
+window.addEventListener('pagehide', function () {
+  cancelAnimationFrame(rafId);
+  try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {}
+});
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 
@@ -446,8 +453,9 @@ setInterval(syncScreen, 400);
 
 /* ================= LOOP ================= */
 const t0 = performance.now();
+let rafId = 0;
 function frame() {
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
   if (document.hidden) return;
   const t = (performance.now() - t0) / 1000;
   const scrollY = window.scrollY;
@@ -489,4 +497,4 @@ function frame() {
 
   renderer.render(scene, camera);
 }
-requestAnimationFrame(frame);
+rafId = requestAnimationFrame(frame);
