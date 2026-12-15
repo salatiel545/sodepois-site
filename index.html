@@ -807,7 +807,16 @@ html{scroll-padding-top:78px}body{background:var(--bg);font-size:16px;line-heigh
   }
 }
 </script>
-<script type="module" src="phone3d.js" fetchpriority="high"></script>
+<script>
+window.__phone3dError = '';
+window.addEventListener('error', function (e) {
+  if (!window.__phone3dError) window.__phone3dError = String(e.message || 'erro').slice(0, 70);
+});
+window.addEventListener('unhandledrejection', function (e) {
+  if (!window.__phone3dError) window.__phone3dError = String(e.reason || 'promessa').slice(0, 70);
+});
+</script>
+<script type="module" src="phone3d.js" fetchpriority="high" onerror="window.__phone3dError = 'módulo não carregou'"></script>
 <script>
 setTimeout(function () {
   if (window.__phone3dReady) return;
@@ -815,6 +824,12 @@ setTimeout(function () {
   if (fc) fc.style.setProperty('display', 'block', 'important');
   var p = document.getElementById('demo-phone');
   if (p) p.removeAttribute('hidden');
+  var gl = false;
+  try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  var note = document.createElement('div');
+  note.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;font:11px monospace;color:#ffb057;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:6px;max-width:80vw';
+  note.textContent = '3D: ' + (window.__phone3dError || (gl ? 'não iniciou' : 'sem WebGL'));
+  document.body.appendChild(note);
 }, 4000);
 </script>
 </body>

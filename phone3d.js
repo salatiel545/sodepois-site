@@ -35,6 +35,7 @@ try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
 } catch (err) {
   console.error('WebGL indisponível:', err);
+  window.__phone3dError = 'WebGL: ' + String(err && err.message ? err.message : err).slice(0, 50);
   fallback();
   try {
     if (!sessionStorage.getItem('sodepois-3d-retry')) {
