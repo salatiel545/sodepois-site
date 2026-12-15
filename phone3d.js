@@ -449,6 +449,7 @@ setInterval(syncScreen, 400);
 /* ================= LOOP ================= */
 const t0 = performance.now();
 let rafId = 0;
+let flightStart = 0;
 function frame() {
   rafId = requestAnimationFrame(frame);
   if (document.hidden) return;
@@ -477,11 +478,17 @@ function frame() {
 
   const p = progress;
 
-  // como a ave: vem de longe voando até a câmera e "se carrega" ao chegar perto
-  const approach = Math.min(1, Math.max(0, scrollY / (view.vh * 1.1)));
-  const ease = 1 - Math.pow(1 - approach, 3);
-  phone.scale.setScalar(reduced ? 1 : 0.45 + 0.55 * ease);
-  screenFront.material.opacity = 0.2 + 0.8 * ease;
+  // VOO ÚNICO (como a ave): vem de longe, chega perto e congela no último quadro
+  if (!reduced) {
+    if (!flightStart) flightStart = t;
+    const fp = Math.min(1, (t - flightStart) / 2.6);
+    const fe = 1 - Math.pow(1 - fp, 3);
+    phone.scale.setScalar(0.45 + 0.55 * fe);
+    screenFront.material.opacity = 0.2 + 0.8 * fe;
+  } else {
+    phone.scale.setScalar(1);
+    screenFront.material.opacity = 1;
+  }
 
   phone.position.x = (screenX - view.vw / 2) / view.pxPerUnit;
   phone.position.y = -(screenY - view.vh / 2) / view.pxPerUnit;
