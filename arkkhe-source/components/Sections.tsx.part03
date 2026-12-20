@@ -1,0 +1,58 @@
+4xl leading-[0.98] tracking-[-0.055em] sm:text-6xl">É grátis.<br /><span className="text-white/45">Se te ajudou, me ajuda também?</span></h2>
+                <p className="mt-7 max-w-2xl text-base leading-7 text-white/60">Sem assinatura, sem anúncio, sem versão “premium” segurando o que você precisa. A contribuição é opcional e não destrava nada que já não esteja disponível.</p>
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {['R$ 5 · um café', 'R$ 15 · hospedagem do mês', 'R$ 50 · um dia de dev'].map((tier) => <span key={tier} className="techno rounded-full border border-white/15 px-4 py-2.5 text-xs text-white/65">{tier}</span>)}
+                </div>
+              </div>
+              <div className="flex w-full flex-col items-center gap-4 rounded-[1.6rem] border border-white/15 bg-black/35 p-5 sm:w-fit sm:p-6">
+                <div className="grid h-44 w-44 place-items-center overflow-hidden rounded-xl bg-white p-2 sm:h-48 sm:w-48">
+                  <img src={pixQrSrc} alt="QR Code Pix para apoiar o Só Depois" className="h-full w-full object-contain" />
+                </div>
+                <div className="flex w-full max-w-[290px] items-center gap-2">
+                  <code className="min-w-0 flex-1 truncate rounded-full border border-white/15 bg-white/[0.04] px-4 py-3 text-xs text-white/65" aria-label="Chave Pix">{pixKey}</code>
+                  <button type="button" onClick={copyPix} className="pill-btn rounded-full border border-white/80 px-4 py-3 text-xs text-white transition-colors hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-label="Copiar chave Pix">
+                    {copied ? 'copiado' : copyError ? 'tentar de novo' : 'copiar'}
+                  </button>
+                </div>
+                <span className="sr-only" aria-live="polite">{copied ? 'Chave Pix copiada.' : copyError ? 'Não foi possível copiar. Selecione a chave para copiar manualmente.' : ''}</span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="baixar" aria-labelledby="download-title" className="relative px-5 py-24 sm:px-8 sm:py-32">
+        <Reveal className="mx-auto max-w-7xl rounded-[1.8rem] border border-white/15 bg-black/35 p-7 sm:p-12 lg:p-16">
+          <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-white/50">05 / baixar</p>
+          <div className="flex flex-col gap-9 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 id="download-title" className="display max-w-3xl text-5xl leading-[0.95] tracking-[-0.06em] sm:text-7xl">baixe direto<br /><span className="text-white/45">daqui.</span></h2>
+              <p className="mt-6 max-w-xl text-sm leading-6 text-white/55">Android 8+. Baixe e instale o APK direto do site; o Android pode pedir permissão para instalar apps de fontes desconhecidas.</p>
+            </div>
+            <a className="pill-btn inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-medium text-black transition-colors hover:bg-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={APK_URL} download>
+              <DownloadIcon /> baixar o apk
+            </a>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/15 bg-transparent px-5 py-8 text-white sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <a href="#sistema" className="display text-2xl tracking-[-0.06em]" aria-label="Só Depois, voltar ao conteúdo">só depois<span className="text-white/40">.</span></a>
+          <p className="mt-2 text-xs text-white/45">App de foco para Android · grátis · sem conta</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/55">
+          <a href={PRIVACY_URL} className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">privacidade</a>
+          <a href={APK_URL} download className="inline-flex items-center gap-2 transition-colors hover:text-white">baixar apk <ArrowIcon /></a>
+          <span className="techno uppercase tracking-[0.14em] text-white/35">baseado em São Luís, Brasil</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
