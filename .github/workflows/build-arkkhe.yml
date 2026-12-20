@@ -1,0 +1,46 @@
+name: Construir previa do So Depois
+on:
+  push:
+    branches: ["preview/arkkhe"]
+    paths: [".github/workflows/build-arkkhe.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar arquivos
+        shell: bash
+        run: |
+          mkdir -p arkkhe-source/public
+          cat arkkhe-source/components/Sections.tsx.part* > arkkhe-source/components/Sections.tsx
+          cp fundo.mp4 arkkhe-source/public/fundo.mp4
+          ffmpeg -loglevel error -y -i fundo.mp4 -frames:v 1 -vf scale=1200:-2 arkkhe-source/public/fundo-poster.jpg
+          echo 'iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAADgklEQVR4nO2c3W7rMAyDyYO+/yvzXEiUnfZu7WrHUwdsaZcPjSBYpn4SCj94/fsJ1FRTTTXVVFMfox4AwDgWUbsZIUIUBQIQKJ/15Stsan49AIQPwmtUHAmACIASGJ+Ps/a361Qq/DV5iLHKqMlpXnV1uL9df4ISFWEQACQQFCWAFTMXX+Gfpx7zG46FFD6L5Tb2rve+q6n3qfSX/NsCAxEUwdAgms768hU29UqRJAEiFMZQFhEg48dnLbnCpuLF53qUQ2GJDuSim0/c365TKUgSZGcIEKThG2U4FKA8lrS/XadS1hsCRZER/mJ1AaKDY+1s+vYVNvVKkYjda7gk/kq5Z4W0h9T58npKEFihL4QGACrkRaTMguiK1U3sOpYSIdHCXUD6cMgMhkxMD97FrvMojqJgJlxVgaoqsN/EP7veu5yiJIDpKgpiqQ45Qip2uY6HO1BEiHoxU2R5O2OUOFLJd31+MZXxUNdIKAJZ+S0ZPyfM+9t1KuV8WXBKLHmtZZqMSKelyqY7X15LCQwpyFkfernFxhUJ9aorbCpfUd9I3ReRjxr9k+wsQ5xmBe5g16nU1PICLjoewFz69SdvfFdTH6JIsKq8rP1KFvTZb44yyJIrbGqmorYR9d2xhUVZSqkYcyig64c7UMzyLlNlMIUhkR3mmrrp9bWW4vOO5Q+9c9FpWL7t+cOllOc37LcU7VSOtY1/Yhoo3d+uoynlhMbUVmbOsSmHOjIpU8fDtVSupgqB8qDoFP+oESC73ruWqv6Wh+W9qlJduIfC3MnQ/ZSllOsb8JwG3alMlZjjorl1sfevtVTN97LUH31niugYaZFvIbm/XadS1xFsq3l3k8eayvN6fe1B0Uuo1GA4jTnhlj70sPZt7DqOguTCoaLF5RkAN75UveY6vftfy6gRD8eYTWr61IOWiJxC5P52nUqVPoSL7/UnZwRC4msaGbiDXadSY35+xL3pBqLnuyF6HmAHarqZAZWJxbbm2VEPdnR9Yy11eT7A9a7XiIMWihddv79dp1LPzweYa775mznRMWVg+9t1KnV9PkD2KEdTTJmTiRcxsr9dp1KX+83zcQAl5zWeuiEXfDseLqUu/tI4IOtu2BzO5lS439+uw6m6BdYdf0gVFl1PzMnRNVfYFIDr/IasLKrOkeV6F+5rAe5v16nUy/MBfvG7mmqqqaaaaupT1H9s8wD6RPQiigAAAABJRU5ErkJggg==' | base64 --decode > arkkhe-source/public/pix-qr.png
+      - name: Instalar e compilar
+        working-directory: arkkhe-source
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -s out/index.html
+      - name: Preparar arquivos para Pages
+        working-directory: arkkhe-source
+        run: |
+          mv out/_next out/assets-next
+          python3 -c "from pathlib import Path; files=[p for p in Path('out').rglob('*') if p.is_file() and p.suffix in ('.html','.js','.css','.json','.txt')]; [(p.write_bytes(p.read_bytes().replace(b'_next/', b'assets-next/'))) for p in files]"
+      - name: Copiar apenas a previa
+        shell: bash
+        run: |
+          git clone --branch main https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git /tmp/site
+          mkdir -p /tmp/site/arkkhe
+          rsync -a --delete arkkhe-source/out/ /tmp/site/arkkhe/
+          cd /tmp/site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- arkkhe
+          if ! git diff --cached --quiet; then git commit -m 'Adicionar previa isolada do So Depois'; git push origin HEAD:main; fi
