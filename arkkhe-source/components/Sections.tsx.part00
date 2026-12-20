@@ -1,0 +1,182 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
+
+const APK_URL = 'https://salatiel545.github.io/sodepois-site/SoDepois.apk';
+const PRIVACY_URL = 'https://salatiel545.github.io/sodepois-site/privacidade.html';
+
+export type SectionsProps = {
+  /** Substitua apenas se a chave ou imagem Pix do site mudar. */
+  pixKey?: string;
+  pixQrSrc?: string;
+};
+
+const features = [
+  {
+    tag: 'trava',
+    title: 'O app não abre. Você trabalha.',
+    body: 'Só os apps que você escolher. Nada de bloquear o celular inteiro.',
+  },
+  {
+    tag: 'cronômetro',
+    title: 'Sem atalho para dizer “já fiz”.',
+    body: 'Fechou o app, reiniciou? O tempo continua correndo do mesmo jeito.',
+  },
+  {
+    tag: 'sem atalho',
+    title: 'Não existe botão de “já fiz”.',
+    body: 'O acesso normal volta no fim; há uma saída de emergência limitada.',
+  },
+  {
+    tag: 'essenciais',
+    title: 'O importante continua disponível.',
+    body: 'Telefone, alarme, teclado e os apps que você marcar como essenciais.',
+  },
+  {
+    tag: 'modo rígido',
+    title: 'Mais atrito com a distração.',
+    body: 'Bloqueia tudo, exceto os essenciais que você escolher.',
+  },
+  {
+    tag: 'privado',
+    title: 'Local-first.',
+    body: 'Sem conta, sem nuvem, sem rastreamento. Tudo no seu telefone.',
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Escolha a tarefa e o tempo',
+    body: 'Defina o que precisa fazer e o tempo mínimo. Sem minutos, não começa.',
+  },
+  {
+    n: '02',
+    title: 'Escolha os apps',
+    body: 'Marque os aplicativos que ficam bloqueados e deixe os essenciais disponíveis.',
+  },
+  {
+    n: '03',
+    title: 'Faça o que importa',
+    body: 'Enquanto o tempo corre, os apps escolhidos não abrem. Chamadas e essenciais continuam.',
+  },
+  {
+    n: '04',
+    title: 'O tempo acaba. O acesso volta.',
+    body: 'O acesso normal volta no fim do período — sem botão de “já fiz”.',
+  },
+];
+
+function Reveal({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+      <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+      <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Sections({
+  pixKey = 'fbfb1aaa-e57f-4f14-988f-a631fee017c8',
+  pixQrSrc = '/pix-qr.png',
+}: SectionsProps = {}) {
+  const processRef = useRef<HTMLElement | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: processRef,
+    offset: ['start 0.72', 'end 0.55'],
+  });
+  const lineProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    mass: 0.35,
+  });
+
+  async function copyPix() {
+    const copyWithFallback = () => {
+      const field = document.createElement('textarea');
+      field.value = pixKey;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      const success = document.execCommand('copy');
+      field.remove();
+      if (!success) throw new Error('Clipboard copy failed');
+    };
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(pixKey);
+        } catch {
+          copyWithFallback();
+        }
+      } else {
+        copyWithFallback();
+      }
+      setCopyError(false);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
+  }
+
+  return (
+    <div className="relative isolate overflow-hidden bg-transparent text-white">
+      <section id="sistema" aria-labelledby="system-title" className="relative border-t border-white/15 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-white/50">01 / o sistema</p>
+            <h2 id="system-title" className="display max-w-4xl text-4xl leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+              Menos escolha no impulso.<br /><span className="text-white/45">Mais espaço pra tarefa.</span>
+            </h2>
+            <p className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg">
+              Defina o que precisa fazer e por quanto tempo. O Só Depois cria um intervalo entre você e os apps que distraem.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid gap-4 md:grid-cols-2">
+            <Reveal cla
