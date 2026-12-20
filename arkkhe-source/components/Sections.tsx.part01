@@ -1,8 +1,13 @@
-ssName="h-full">
-              <article className="group relative flex h-full min-h-[350px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-white/15 bg-black/35 p-6 sm:p-9">
-                <div className="absolute -right-12 -top-16 h-52 w-52 rounded-full border border-white/[0.08] transition-transform duration-700 group-hover:scale-125" />
+que precisa fazer e por quanto tempo. O Só Depois cria um intervalo entre você e os apps que distraem.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid gap-4 md:grid-cols-2">
+            <Reveal className="h-full">
+              <article className="group relative flex h-full min-h-[350px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-[#DED5C7] bg-[#FFFCF6] p-6 sm:p-9">
+                <div className="absolute -right-12 -top-16 h-52 w-52 rounded-full border border-[#DED5C7]/70 transition-transform duration-700 group-hover:scale-125" />
                 <div>
-                  <p className="techno text-xs uppercase tracking-[0.2em] text-white/45">etapa 01 · definir</p>
+                  <p className="techno text-xs uppercase tracking-[0.2em] text-[#71695F]">etapa 01 · definir</p>
                   <h3 className="display mt-5 max-w-sm text-3xl leading-tight tracking-[-0.045em] sm:text-4xl">Uma tarefa.<br />Um tempo mínimo.</h3>
                 </div>
                 <div className="relative mt-10 max-w-md rounded-2xl border border-white/15 bg-[#111] p-5 shadow-2xl shadow-black/40">
@@ -18,10 +23,10 @@ ssName="h-full">
             </Reveal>
 
             <Reveal className="h-full" delay={0.08}>
-              <article className="group relative flex h-full min-h-[350px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-white/15 bg-black/35 p-6 sm:p-9">
-                <div className="absolute -bottom-24 -right-12 h-64 w-64 rounded-full border border-white/[0.08] transition-transform duration-700 group-hover:scale-125" />
+              <article className="group relative flex h-full min-h-[350px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-[#DED5C7] bg-[#FFFCF6] p-6 sm:p-9">
+                <div className="absolute -bottom-24 -right-12 h-64 w-64 rounded-full border border-[#DED5C7]/70 transition-transform duration-700 group-hover:scale-125" />
                 <div>
-                  <p className="techno text-xs uppercase tracking-[0.2em] text-white/45">etapa 02 · cumprir</p>
+                  <p className="techno text-xs uppercase tracking-[0.2em] text-[#71695F]">etapa 02 · cumprir</p>
                   <h3 className="display mt-5 max-w-sm text-3xl leading-tight tracking-[-0.045em] sm:text-4xl">Os apps escolhidos<br />ficam bloqueados.</h3>
                 </div>
                 <div className="relative mt-10 flex max-w-md items-center gap-4 rounded-2xl border border-white/15 bg-[#111] p-5 shadow-2xl shadow-black/40">
@@ -36,30 +41,24 @@ ssName="h-full">
 
           <div className="mt-5 flex flex-wrap gap-2" aria-label="Princípios do aplicativo">
             {['sem conta', 'sem nuvem', 'Android 8+'].map((item) => (
-              <span key={item} className="techno rounded-full border border-white/15 px-3 py-2 text-[11px] uppercase tracking-[0.15em] text-white/45">{item}</span>
+              <span key={item} className="techno rounded-full border border-[#DED5C7] px-3 py-2 text-[11px] uppercase tracking-[0.15em] text-[#71695F]">{item}</span>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="funcoes" aria-labelledby="features-title" className="relative border-t border-white/15 px-5 py-24 sm:px-8 sm:py-32">
+      <section id="funcoes" aria-labelledby="features-title" className="relative border-t border-[#DED5C7] px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-7xl">
           <Reveal className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
-              <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-white/50">02 / o que ele faz</p>
-              <h2 id="features-title" className="display max-w-3xl text-4xl leading-[0.98] tracking-[-0.055em] sm:text-6xl">Simples de propósito.<br /><span className="text-white/45">Difícil de burlar.</span></h2>
+              <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-[#71695F]">02 / o que ele faz</p>
+              <h2 id="features-title" className="display max-w-3xl text-4xl leading-[0.98] tracking-[-0.055em] sm:text-6xl">Simples de propósito.<br /><span className="text-[#71695F]">Difícil de burlar.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-white/55">Um app de foco para Android, sem assinatura, sem anúncios e sem conta.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#514A43]">Um app de foco para Android, sem assinatura, sem anúncios e sem conta.</p>
           </Reveal>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-[1.6rem] border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[1.6rem] border border-[#DED5C7] bg-[#DED5C7] sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
               <Reveal key={feature.tag} delay={index % 3 * 0.045}>
-                <article className="group flex h-full min-h-[230px] flex-col bg-[#090909] p-6 transition-colors duration-300 hover:bg-[#111] sm:p-7">
-                  <span className="techno text-[10px] uppercase tracking-[0.22em] text-white/40">{feature.tag}</span>
-                  <h3 className="mt-8 max-w-xs text-xl leading-snug tracking-[-0.025em] text-white/90">{feature.title}</h3>
-                  <p className="mt-3 max-w-sm text-sm leading-6 text-white/50">{feature.body}</p>
-                  <span aria-hidden="true" className="mt-auto pt-6 text-white/25 transition-transform duration-300 group-hover:translate-x-1"><ArrowIcon /></span>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+                <article className="group flex h-full min-h-[230px] flex-col bg-[#FFFCF6] p-6 transition-colors duration-300 hover:bg-[#FFF1E2] sm:p-7">
+                  <span className="techno text-[10px] uppercase tracking-[0.22em] text-[#71695F]">{feature.tag}</span>
+          
