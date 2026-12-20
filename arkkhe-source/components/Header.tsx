@@ -23,6 +23,7 @@ const sectionHref = (id: SectionId) => `#${id}`;
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
+  const [onHero, setOnHero] = useState(true);
   const reducedMotion = useReducedMotion();
   const menuRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -72,6 +73,18 @@ export default function Header() {
     );
 
     sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Header colors follow the dark video hero and switch for the light sections.
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnHero(entry.isIntersecting),
+      { threshold: 0.04 },
+    );
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
 
@@ -185,7 +198,7 @@ export default function Header() {
         onClick={closeMenu}
       />
 
-      <header className="fixed inset-x-0 top-0 z-[50] bg-transparent text-white">
+      <header className={`fixed inset-x-0 top-0 z-[50] transition-colors duration-300 ${onHero ? "bg-gradient-to-b from-black/35 to-transparent text-[#F7F3E9]" : "border-b border-[#DED5C7]/70 bg-[#F7F3E9]/95 text-[#171513] shadow-sm backdrop-blur-md"}`}>
         <div className="mx-auto flex min-h-[76px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:min-h-[88px] lg:px-12">
           <a
             href="#home"
@@ -193,7 +206,7 @@ export default function Header() {
             className="relative z-[51] inline-flex items-center gap-2 text-[1.05rem] font-semibold tracking-[-0.045em] sm:text-xl"
             aria-label="Só Depois — início"
           >
-            <span aria-hidden="true" className="block h-2 w-2 rounded-full bg-[#d6ff4f]" />
+            <span aria-hidden="true" className="block h-2 w-2 rounded-full bg-[#FF5A1F]" />
             <span>Só Depois</span>
           </a>
 
@@ -204,15 +217,15 @@ export default function Header() {
                 href={sectionHref(id)}
                 onClick={(event) => navigateTo(event, id)}
                 aria-current={activeSection === id ? "page" : undefined}
-                className={`relative py-2 text-sm transition-colors duration-200 hover:text-[#d6ff4f] ${
-                  activeSection === id ? "text-[#d6ff4f]" : "text-white/85"
+                className={`relative py-2 text-sm transition-colors duration-200 hover:text-[#FF5A1F] ${
+                  activeSection === id ? "text-[#FF5A1F]" : onHero ? "text-white/85" : "text-[#171513]/80"
                 }`}
               >
                 {label}
                 {activeSection === id && (
                   <motion.span
                     layoutId="sodepois-nav-indicator"
-                    className="absolute -bottom-0.5 left-0 h-px w-full bg-[#d6ff4f]"
+                    className="absolute -bottom-0.5 left-0 h-px w-full bg-[#FF5A1F]"
                     transition={transition}
                     aria-hidden="true"
                   />
@@ -224,7 +237,7 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="relative z-[51] flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/10 text-white outline-none transition-colors hover:border-white focus-visible:ring-2 focus-visible:ring-[#d6ff4f] focus-visible:ring-offset-2 focus-visible:ring-offset-black lg:hidden"
+            className={`relative z-[51] flex h-11 w-11 items-center justify-center rounded-full border outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 lg:hidden ${onHero ? "border-white/35 bg-black/10 text-white hover:border-white focus-visible:ring-offset-black" : "border-[#171513]/25 bg-[#FFFCF6]/80 text-[#171513] hover:border-[#171513]/60 focus-visible:ring-offset-[#F7F3E9]"}`}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={menuOpen}
             aria-controls="sodepois-mobile-menu"
@@ -272,7 +285,7 @@ export default function Header() {
                   tabIndex={menuOpen ? 0 : -1}
                   onClick={(event) => navigateTo(event, id)}
                   aria-current={activeSection === id ? "page" : undefined}
-                  className="group flex items-center gap-4 py-2 text-[clamp(2rem,10vw,3.25rem)] font-medium leading-tight tracking-[-0.055em] outline-none focus-visible:text-[#d6ff4f]"
+                  className="group flex items-center gap-4 py-2 text-[clamp(2rem,10vw,3.25rem)] font-medium leading-tight tracking-[-0.055em] outline-none focus-visible:text-[#FF5A1F]"
                   initial={false}
                   animate={{
                     opacity: menuOpen ? 1 : 0,
@@ -281,8 +294,8 @@ export default function Header() {
                   }}
                 >
                   <span className="w-6 text-xs tracking-normal text-white/45">0{index + 1}</span>
-                  <span className="transition-colors group-hover:text-[#d6ff4f]">{label}</span>
-                  <span aria-hidden="true" className="ml-auto text-lg text-[#d6ff4f] opacity-0 transition-opacity group-hover:opacity-100">↗</span>
+                  <span className="transition-colors group-hover:text-[#FF5A1F]">{label}</span>
+                  <span aria-hidden="true" className="ml-auto text-lg text-[#FF5A1F] opacity-0 transition-opacity group-hover:opacity-100">↗</span>
                 </motion.a>
               </li>
             ))}
