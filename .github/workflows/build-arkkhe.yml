@@ -2,7 +2,7 @@ name: Construir previa do So Depois
 on:
   push:
     branches: ["preview/arkkhe"]
-    paths: [".github/workflows/build-arkkhe.yml"]
+    paths: [".github/workflows/build-arkkhe.yml", "arkkhe-source/**", "fundo.mp4"]
 permissions:
   contents: write
 jobs:
