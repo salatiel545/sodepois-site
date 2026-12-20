@@ -198,7 +198,7 @@ export default function Header() {
         onClick={closeMenu}
       />
 
-      <header className={`fixed inset-x-0 top-0 z-[50] transition-colors duration-300 ${onHero ? "bg-gradient-to-b from-black/35 to-transparent text-[#F7F3E9]" : "border-b border-[#DED5C7]/70 bg-[#F7F3E9]/95 text-[#171513] shadow-sm backdrop-blur-md"}`}>
+      <header className={`fixed inset-x-0 top-0 z-[50] transition-colors duration-300 ${menuOpen ? "text-white" : "border-b border-[#DED5C7]/70 bg-[#F7F3E9]/95 text-[#171513] shadow-sm backdrop-blur-md"}`}>
         <div className="mx-auto flex min-h-[76px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:min-h-[88px] lg:px-12">
           <a
             href="#home"
@@ -218,7 +218,7 @@ export default function Header() {
                 onClick={(event) => navigateTo(event, id)}
                 aria-current={activeSection === id ? "page" : undefined}
                 className={`relative py-2 text-sm transition-colors duration-200 hover:text-[#FF5A1F] ${
-                  activeSection === id ? "text-[#FF5A1F]" : onHero ? "text-white/85" : "text-[#171513]/80"
+                  activeSection === id ? "text-[#FF5A1F]" : "text-[#171513]/80"
                 }`}
               >
                 {label}
@@ -237,7 +237,7 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className={`relative z-[51] flex h-11 w-11 items-center justify-center rounded-full border outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 lg:hidden ${onHero ? "border-white/35 bg-black/10 text-white hover:border-white focus-visible:ring-offset-black" : "border-[#171513]/25 bg-[#FFFCF6]/80 text-[#171513] hover:border-[#171513]/60 focus-visible:ring-offset-[#F7F3E9]"}`}
+            className={`relative z-[51] flex h-11 w-11 items-center justify-center rounded-full border outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#FF5A1F] focus-visible:ring-offset-2 lg:hidden ${menuOpen ? "border-white/35 bg-black/10 text-white hover:border-white focus-visible:ring-offset-black" : "border-[#171513]/25 bg-[#FFFCF6]/80 text-[#171513] hover:border-[#171513]/60 focus-visible:ring-offset-[#F7F3E9]"}`}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={menuOpen}
             aria-controls="sodepois-mobile-menu"
