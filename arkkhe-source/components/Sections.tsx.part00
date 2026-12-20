@@ -165,18 +165,13 @@ export function Sections({
   }
 
   return (
-    <div className="relative isolate overflow-hidden bg-transparent text-white">
-      <section id="sistema" aria-labelledby="system-title" className="relative border-t border-white/15 px-5 py-24 sm:px-8 sm:py-32">
+    <div className="relative isolate overflow-hidden bg-transparent text-[#171513]">
+      <section id="sistema" aria-labelledby="system-title" className="relative border-t border-[#DED5C7] px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-white/50">01 / o sistema</p>
+            <p className="techno mb-6 text-xs uppercase tracking-[0.22em] text-[#71695F]">01 / o sistema</p>
             <h2 id="system-title" className="display max-w-4xl text-4xl leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-              Menos escolha no impulso.<br /><span className="text-white/45">Mais espaço pra tarefa.</span>
+              Menos escolha no impulso.<br /><span className="text-[#71695F]">Mais espaço pra tarefa.</span>
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg">
-              Defina o que precisa fazer e por quanto tempo. O Só Depois cria um intervalo entre você e os apps que distraem.
-            </p>
-          </Reveal>
-
-          <div className="mt-16 grid gap-4 md:grid-cols-2">
-            <Reveal cla
+            <p className="mt-7 max-w-xl text-base leading-7 text-[#514A43] sm:text-lg">
+              Defina o 
