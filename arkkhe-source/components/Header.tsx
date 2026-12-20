@@ -204,10 +204,9 @@ export default function Header() {
             href="#home"
             onClick={(event) => navigateTo(event, "home")}
             className="relative z-[51] inline-flex items-center gap-2 text-[1.05rem] font-semibold tracking-[-0.045em] sm:text-xl"
-            aria-label="Só Depois — início"
+            aria-label="Só Depois. — início"
           >
-            <span aria-hidden="true" className="block h-2 w-2 rounded-full bg-[#FF5A1F]" />
-            <span>Só Depois</span>
+            <span>Só Depois<span aria-hidden="true" className="text-[#FF5A1F]">.</span></span>
           </a>
 
           <nav aria-label="Navegação principal" className="hidden items-center gap-8 lg:flex xl:gap-10">
