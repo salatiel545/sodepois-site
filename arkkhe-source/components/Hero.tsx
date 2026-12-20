@@ -6,6 +6,7 @@ import {
   motion,
   useReducedMotion,
 } from 'framer-motion';
+import PhoneLayer from './PhoneLayer';
 
 type HeroProps = {
   /** Optional label for the primary scroll-to-features button. */
@@ -44,7 +45,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
     <>
       {/* Desktop: 1920 × 1080 design stage scaled through --u. */}
       <section
-        className="stage relative mx-auto hidden overflow-hidden text-white md:block"
+        className="stage relative mx-auto hidden overflow-visible text-white md:block"
         aria-labelledby="sodepois-title-desktop"
         style={{
           width: 'min(100vw, 1920px)',
@@ -52,7 +53,8 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
           '--u': 'min(1px, calc(100vw / 1920))',
         } as CSSProperties}
       >
-        <div className="container relative mx-auto flex h-full w-full flex-col justify-between px-[calc(var(--u)*112)] pt-[calc(var(--u)*200)] pb-[calc(var(--u)*48)]">
+        <PhoneLayer className="fixed right-[4vw] top-[14svh] z-0 h-[72svh] w-[30vw] opacity-20 max-lg:opacity-15" />
+        <div className="container relative z-10 mx-auto flex h-full w-full flex-col justify-between px-[calc(var(--u)*112)] pt-[calc(var(--u)*200)] pb-[calc(var(--u)*48)]">
           <div className="flex items-center justify-between text-[calc(var(--u)*13)] uppercase tracking-[.2em] text-white/65">
             <span className="techno">Só Depois</span>
             <span className="techno">Um app para escolher o foco</span>
@@ -65,7 +67,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
                 <span className="block">Faça</span>
                 <span className="ml-[.55em] block">agora.</span>
                 <span className="block">Acesse</span>
-                <span className="ml-[.34em] block italic">só depois.</span>
+                <span className="ml-[.34em] block italic text-[#FF5A1F]">só depois.</span>
               </h1>
               <p className="mt-[calc(var(--u)*38)] max-w-[calc(var(--u)*540)] text-[calc(var(--u)*18)] leading-relaxed text-white/70">
                 Escolha uma tarefa e um tempo. Durante a sessão, os aplicativos selecionados ficam bloqueados.
@@ -97,7 +99,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
                   <button
                     type="button"
                     key={moment.chip}
-                    className={`chip rounded-full border px-[calc(var(--u)*15)] py-[calc(var(--u)*10)] text-[calc(var(--u)*13)] transition-colors ${active === index ? 'border-white bg-white text-black' : 'border-white/30 text-white/75 hover:border-white hover:text-white'}`}
+                    className={`chip rounded-full border px-[calc(var(--u)*15)] py-[calc(var(--u)*10)] text-[calc(var(--u)*13)] transition-colors ${active === index ? 'border-[#FF5A1F] bg-[#FF5A1F] text-[#171513]' : 'border-white/30 text-white/75 hover:border-white hover:text-white'}`}
                     aria-pressed={active === index}
                     onClick={() => setActive(index)}
                   >
@@ -106,7 +108,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
                 ))}
               </div>
 
-              <button type="button" className="pill-btn group inline-flex items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-medium text-black transition-transform hover:scale-[1.02]" onClick={scrollToFeatures}>
+              <button type="button" className="pill-btn group inline-flex items-center gap-4 rounded-full bg-[#FF5A1F] px-7 py-4 text-sm font-medium text-[#171513] transition-transform hover:scale-[1.02]" onClick={scrollToFeatures}>
                 {ctaLabel}
                 <motion.span aria-hidden="true" animate={reduceMotion ? undefined : { x: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
                   ↗
@@ -123,13 +125,14 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
       </section>
 
       {/* Mobile: independent document-flow layout, not a cropped desktop stage. */}
-      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-7 pt-24 text-white md:hidden" aria-labelledby="sodepois-title-mobile">
-        <div className="flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-white/65">
+      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-visible px-5 pb-7 pt-24 text-white md:hidden" aria-labelledby="sodepois-title-mobile">
+        <PhoneLayer className="fixed right-[-9vw] top-[22svh] z-0 h-[40svh] w-[48vw] opacity-10" />
+        <div className="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-white/65">
           <span className="techno">Só Depois</span>
           <span className="techno">FOCO, DO SEU JEITO</span>
         </div>
 
-        <div className="py-14">
+        <div className="relative z-10 py-14">
           <h1 id="sodepois-title-mobile" className="display text-[clamp(3.6rem,17vw,6.25rem)] font-medium leading-[.79] tracking-[-.075em]">
             <span className="block">Faça</span>
             <span className="ml-[.5em] block">agora.</span>
@@ -141,7 +144,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
           </p>
         </div>
 
-        <div>
+        <div className="relative z-10">
           <div className="mb-5 min-h-20 border-b border-white/25 pb-4">
             <div className="techno mb-2 text-[10px] uppercase tracking-[.18em] text-white/45">PASSO {String(active + 1).padStart(2, '0')} / 08</div>
             <AnimatePresence mode="wait" initial={false}>
@@ -162,7 +165,7 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
               <button
                 type="button"
                 key={moment.chip}
-                className={`chip rounded-full border px-3.5 py-2 text-xs transition-colors ${active === index ? 'border-white bg-white text-black' : 'border-white/30 text-white/75 active:bg-white/15'}`}
+                className={`chip rounded-full border px-3.5 py-2 text-xs transition-colors ${active === index ? 'border-[#FF5A1F] bg-[#FF5A1F] text-[#171513]' : 'border-white/30 text-white/75 active:bg-white/15'}`}
                 aria-pressed={active === index}
                 onClick={() => setActive(index)}
               >
@@ -170,12 +173,12 @@ export default function Hero({ ctaLabel = 'Ver como funciona' }: HeroProps) {
               </button>
             ))}
           </div>
-          <button type="button" className="pill-btn group inline-flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-black" onClick={scrollToFeatures}>
+          <button type="button" className="pill-btn group inline-flex items-center gap-4 rounded-full bg-[#FF5A1F] px-6 py-3.5 text-sm font-medium text-[#171513]" onClick={scrollToFeatures}>
             {ctaLabel}
             <motion.span aria-hidden="true" animate={reduceMotion ? undefined : { x: [0, 4, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>↗</motion.span>
           </button>
         </div>
-        <div className="mt-10 flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-white/50">
+        <div className="relative z-10 mt-10 flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-white/50">
           <span className="h-px w-10 bg-white/45" /> Role para explorar
         </div>
       </section>

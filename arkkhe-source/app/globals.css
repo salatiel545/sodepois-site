@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #080808;
-  --foreground: #fff;
+  color-scheme: light;
+  --background: #F7F3E9;
+  --foreground: #171513;
+  --paper: #FFFCF6;
+  --ink: #171513;
+  --muted: #71695F;
+  --line: #DED5C7;
+  --accent: #FF5A1F;
+  --amber: #FF6B1A;
+  --amber-light: #FFF1E2;
+  --screen: #0B0B0D;
   --font-display: "Arial", "Helvetica Neue", sans-serif;
   --font-techno: "Arial", "Helvetica Neue", sans-serif;
 }
@@ -13,7 +21,7 @@ html { min-height: 100%; background: var(--background); scroll-behavior: smooth;
 body {
   min-height: 100vh;
   margin: 0;
-  background: transparent;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-techno);
   -webkit-font-smoothing: antialiased;
@@ -21,8 +29,8 @@ body {
 }
 .display { font-family: var(--font-display); }
 .techno { font-family: var(--font-techno); }
-::selection { color: #080808; background: #d6ff4f; }
-:focus-visible { outline-color: #d6ff4f; }
+::selection { color: #171513; background: #FFB057; }
+:focus-visible { outline-color: #FF6B1A; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
